@@ -5,34 +5,31 @@
 
 ---
 version: 2
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "fix"
+
 updates:
   - package-ecosystem: "github-actions"
     directories:
       - "/"
       - "/.github/actions/*"
-    schedule:
-      interval: "weekly"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "dependencies"
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: "fix"
-    groups:
-      github-actions:
-        patterns:
-          - "*"
 
   - package-ecosystem: "uv"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "dependencies"
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: "fix"
-    groups:
-      uv:
-        patterns:
-          - "*"
     ignore:
       # pytest-markdown-docs pins markdown-it-py<4, uv.lock keeps 3.x
       - dependency-name: "markdown-it-py"

@@ -185,7 +185,7 @@ rev = "2bba271688c1abb1503097a064e6c3bc1d1b6a9b"  # frozen: lychee-v0.24.2
 
 [[repos]]
 repo = "https://github.com/errata-ai/vale"
-rev = "58f0dbfbce70bb23008a55ae64427858f788ef2e" # frozen: v3.28.1
+rev = "74aa23a8b7d131b08b423685fe4100127b5c6c6d" # frozen: v3.29.0
 
   [[repos.hooks]]
   id = "vale"
@@ -221,7 +221,7 @@ rev = "914e7df21a07ef503a81201c76d2b11c789d3fca" # frozen: v1.7.12
 
 [[repos]]
 repo = "https://github.com/semgrep/pre-commit"
-rev = "a68c2d451e989be0cfbe8234b6b1a9ea17424a0d" # frozen: v1.186.0
+rev = "5edb47f7049963d4aeee20b2d4843c2860a48112" # frozen: v1.187.0
 
   # Keep these arguments aligned with the Docker scan in
   # .github/workflows/_security-semgrep.yml.
