@@ -314,12 +314,22 @@ jobs:
           --label config,template,security
           --body-file
           "settings_issue/${REPOSITORY}/issue-body.md"
-      - name: "Lock the issue"
+      - name: "Create OSSF Best Practices issue"
         env:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           REPOSITORY: "${{ github.event.repository.name }}"
         run: >
+          gh issue create
+          --title "Register for Open Source Security Foundation Best Practices"
+          --label config,template,security
+          --body-file
+          "settings_issue/${REPOSITORY}/bestpractices-issue-body.md"
+      - name: "Lock the issues"
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
           gh issue lock 1
+          gh issue lock 2
 
   cache-setup:
     needs: "skeleton"

@@ -92,6 +92,10 @@ Following [Open Source Security Foundation best practices](https://www.bestpract
     per [CNCF guidelines](https://tag-security.cncf.io/community/assessments/guide/self-assessment/#non-goals)
 - __Changelog:__ [`CHANGELOG.md`](../../CHANGELOG.md) linking to
     GitHub releases ([FAQ](../about/faq.md))
+- __OpenSSF Best Practices answers:__ [`.bestpractices.json`](https://github.com/coreinfrastructure/best-practices-badge/blob/main/docs/bestpractices-json.md)
+    pre-fills the [badge](https://www.bestpractices.dev/en) criteria
+    the template meets; registration is a one-time manual step
+    from the `Register for OpenSSF Best Practices` issue
 
 > [!IMPORTANT]
 > See the full [OpenSSF Scorecard checklist](https://github.com/ossf/scorecard/blob/main/docs/checks.md).
