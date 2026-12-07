@@ -175,6 +175,8 @@
   "crypto_verification_private_justification": "TLS certificate verification cannot be disabled (ruff S501, S323), so it always happens before any HTTP headers are sent; enforced by ruff (all flake8-bandit S rules) and Semgrep (p/python, p/security-audit, p/bandit, p/trailofbits) in prek hooks and required CI checks.",
   "signed_releases_status": "Met",
   "signed_releases_justification": "Distributions, SBOMs and SARIF files are signed with Sigstore-backed GitHub attestations; PyPI uploads carry SLSA provenance.",
+  "version_tags_signed_status": "Met",
+  "version_tags_signed_justification": "Release tags are pushed by repository admins only (GitHub ruleset) and signed with their GPG/SSH keys; release.yml releases only tags whose signature GitHub verifies (https://open-nudge.github.io/opentemplate/latest/template/release-your-project/process/#tags).",
   "hardening_status": "Met",
   "hardening_justification": "https://open-nudge.github.io/opentemplate/latest/template/details/security/: hash-locked and pinned dependencies (GitHub Actions, prek hooks, uv), repository hardening (mandatory CI checks, GitHub rulesets).",
   "copyright_per_file_status": "Met",

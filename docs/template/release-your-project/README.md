@@ -15,7 +15,7 @@ Release when:
 - Pipelines and `prek` checks have passed (tests, security, etc.).
 
 > [!CAUTION]
-> Run the `Release Tag` workflow (or push a signed tag);
+> Push a signed tag;
 > everything else (including GitHub release) is automated.
 
 Start here:

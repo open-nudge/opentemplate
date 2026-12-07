@@ -55,6 +55,9 @@ Security measures:
 
 - __Minimal permissions__ for GitHub Actions
 - __Software Bill of Materials (SBOMs):__ Generated, stored, and attested in releases
+- __Signed release tags:__ pushed by repository admins only,
+    tags whose signature GitHub does not verify are never released
+    ([details](../release-your-project/process.md#tags))
 - __Reusable workflows__ for key tasks (e.g., `release`, `test`) to minimize
     misconfiguration risks
     ([more info](https://github.blog/security/supply-chain-security/slsa-3-compliance-with-github-actions/))
