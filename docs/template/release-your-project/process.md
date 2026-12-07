@@ -311,7 +311,9 @@ The changelog includes:
 - Public version, date, and comparison link
 - Commit statistics (e.g., how many commits done by human compared to bots,
     types of commit like security, tests, legal etc.)
-- Python changes (Breaking, Features, Fixes, Bots)
+- Python changes (Breaking, Features, Security fixes, Fixes, Bots);
+    security fixes are `fix` commits with a `CVE` or `GHSA` ID in the title,
+    linked to its advisory
 - Other changes (same structure as Python changes)
 - Each commit includes message, author, and metadata (if available)
 

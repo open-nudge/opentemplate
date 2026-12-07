@@ -39,6 +39,8 @@
   "version_tags_justification": "Each release is identified by a git tag.",
   "release_notes_status": "Met",
   "release_notes_justification": "Release notes are generated for every release (git-cliff) and linked from https://github.com/open-nudge/opentemplate/blob/main/CHANGELOG.md.",
+  "release_notes_vulns_status": "Met",
+  "release_notes_vulns_justification": "Fixes of publicly known vulnerabilities carry their CVE or GHSA ID in the pull request title (https://github.com/open-nudge/opentemplate/blob/main/CONTRIBUTING.md#creating-a-pull-request); git-cliff lists them, linked to the advisory, under Security fixes in the release notes.",
   "report_process_status": "Met",
   "report_process_justification": "Bugs are reported via GitHub Issues using issue templates.",
   "report_tracker_status": "Met",

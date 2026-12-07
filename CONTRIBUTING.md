@@ -154,6 +154,9 @@ Pull requests have to be:
     (where `XXX` is the issue number) in the description.
 - Target the `main` branch.
 - Contain descriptive header and (optionally) description.
+- __If appblicable__: Name the fixed vulnerability in the header with its
+    `CVE` or `GHSA` ID (e.g. `fix: escape user input (CVE-2026-12345)`),
+    so the release notes list it under Security fixes.
 
 <!-- vale off -->
 

@@ -636,9 +636,14 @@ body = """
 {% endif -%}
   {%- for commit in commits -%}
     {%- set match = self::matches(commit=commit, label="python", contains=python, bot=bot) -%}
-    {%- if match == "true" %}
+    {%- if match == "true" -%}
+      {#- Turn vulnerability IDs (see link_parsers) into links -#}
+      {%- set_global title = commit.message | split(pat="\n") | first | upper_first | trim -%}
+      {%- for link in commit.links | unique(attribute="text") -%}
+        {%- set_global title = title | replace(from=link.text, to="[" ~ link.text ~ "](" ~ link.href ~ ")") -%}
+      {%- endfor %}
 - {% if display_group %}[{% if commit.group == "feat" %}FEATURE{% else %}FIX{% endif %}] {% endif -%}
-  {{ commit.message | split(pat="\n") | first | upper_first | trim }}
+  {{ title }}
   {%- if commit.remote.username %} (by [__@{{ commit.remote.username }}__](https://github.com/{{ commit.remote.username }}))
   {%- elif "[bot]" in commit.author.name %} (by __@{{ commit.author.name }}__ [BOT])
   {%- elif commit.author.name %} (by __@{{ commit.author.name }}__)
@@ -677,6 +682,19 @@ Security | Tests | Legal | Docs | Actions | Config | Dependencies
 :---: | :---: | :---: | :---: | :---: | :---: | :---:
 {% for label in labels %}{{ self::count(commits=commits, label=label) }}{% if not loop.last %} | {% endif %}{% endfor %}
 
+{#- Fixes naming a CVE or GHSA in the title (pull request name) are security fixes -#}
+{%- set non_breaking = commits | filter(attribute="breaking", value=false) -%}
+{%- set_global security_fixes = [] -%}
+{%- set_global fixes = [] -%}
+{%- for commit in non_breaking | filter(attribute="group", value="fix") -%}
+  {%- set title = commit.message | split(pat="\n") | first -%}
+  {%- if title is matching("CVE-[0-9]{4}-[0-9]{4,}|GHSA(-[0-9a-z]{4}){3}") -%}
+    {%- set_global security_fixes = security_fixes | concat(with=commit) -%}
+  {%- else -%}
+    {%- set_global fixes = fixes | concat(with=commit) -%}
+  {%- endif -%}
+{%- endfor -%}
+
 {%- set repositories = get_env(name="PACKAGE_REPOSITORIES", default="") | trim -%}
 {%- set package_version = get_env(name="PYTHON_PACKAGE_VERSION", default="") -%}
 {%- for python in [true, false] -%}
@@ -690,10 +708,10 @@ Security | Tests | Legal | Docs | Actions | Config | Dependencies
 
 {{ repositories }}
     {%- endif -%}
-    {%- set non_breaking = commits | filter(attribute="breaking", value=false) -%}
     {{- self::display(commits=commits | filter(attribute="breaking", value=true), header="Breaking changes", python=python, labels=labels, url=url, display_group=true) -}}
     {{- self::display(commits=non_breaking | filter(attribute="group", value="feat"), header="Features", python=python, labels=labels, url=url) -}}
-    {{- self::display(commits=non_breaking | filter(attribute="group", value="fix"), header="Fixes", python=python, labels=labels, url=url) -}}
+    {{- self::display(commits=security_fixes, header="Security fixes", python=python, labels=labels, url=url) -}}
+    {{- self::display(commits=fixes, header="Fixes", python=python, labels=labels, url=url) -}}
     {{- self::display(commits=commits, header="Bots", python=python, labels=labels, url=url, bot=true, display_group=true) -}}
   {%- endif -%}
 {%- endfor %}
@@ -711,6 +729,11 @@ filter_unconventional = true
 commit_parsers = [
   { message= "^feat", group = "feat" },
   { message= "^fix", group = "fix" },
+]
+# link vulnerability IDs ($0 is the whole match) in the changelog
+link_parsers = [
+  { pattern = "CVE-[0-9]{4}-[0-9]{4,}", href = "https://www.cve.org/CVERecord?id=$0" },
+  { pattern = "GHSA(-[0-9a-z]{4}){3}", href = "https://github.com/advisories/$0" },
 ]
 # filter out the commits that are not matched by commit parsers
 filter_commits = true
