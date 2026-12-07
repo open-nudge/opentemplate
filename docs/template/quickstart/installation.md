@@ -40,11 +40,13 @@ The following features (and more) will be enabled:
 
 ## Hardening
 
-After the setup, an issue will be created (named `Update repository settings`)
-outlining security hardening steps.
+After the setup two issues will be created:
 
-> [!CAUTION]
-> Following these steps is __strongly recommended__ for better security.
+- `Update repository settings` outlining security hardening steps
+    (__strongly recommended for better security__)
+- `Register for OSSF Best Practices` outlining manual project registration
+    for the [OSSF Best Practices badge](https://www.bestpractices.dev/en)
+    (optional, but highly recommended)
 
 ### Hardening steps
 
