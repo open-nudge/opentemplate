@@ -221,7 +221,7 @@ rev = "914e7df21a07ef503a81201c76d2b11c789d3fca" # frozen: v1.7.12
 
 [[repos]]
 repo = "https://github.com/semgrep/pre-commit"
-rev = "5edb47f7049963d4aeee20b2d4843c2860a48112" # frozen: v1.187.0
+rev = "392c6e8242fa43729e02e48d4177222e48a8eca9" # frozen: v1.188.0
 
   # Keep these arguments aligned with the Docker scan in
   # .github/workflows/_security-semgrep.yml.
