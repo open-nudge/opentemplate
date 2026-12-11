@@ -220,6 +220,15 @@ jobs:
         run: >
           uv run --project ../template poe --directory ../template
           "sbom-${TYPE}" > "../${ARTIFACT}/${ARTIFACT}.json"
+      # Trivy installer needs unzip, which Git for Windows no longer ships,
+      # tar.exe of Windows (unlike tar of Git Bash) extracts zip archives
+      - name: "Setup unzip"
+        if: >
+          runner.os == 'Windows' && (env.SCAN == 'true' || inputs.licenses)
+        run: |
+          mkdir "${RUNNER_TEMP}/unzip"
+          printf "#!/bin/sh\n/c/Windows/System32/tar.exe -xf \"\$1\"\n" > "${RUNNER_TEMP}/unzip/unzip"
+          echo "${RUNNER_TEMP}/unzip" >> "${GITHUB_PATH}"
       # The version used is recorded in the SARIFs (tool.driver.version)
       - name: "Setup Trivy"
         if: >
