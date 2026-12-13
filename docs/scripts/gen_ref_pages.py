@@ -10,7 +10,8 @@ https://mkdocstrings.github.io/recipes/#bind-pages-to-sections-themselves
 
 Adjusted in order to:
 
-- disregard files starting with `_` as these are considered private
+- disregard files and packages starting with `_` as these are considered
+  private
 
 __Please note:__
 
@@ -36,7 +37,8 @@ def main() -> None:
     paths = (
         path
         for path in pathlib.Path("src").rglob("*.py")
-        if not path.stem.startswith("_") or path.stem == "__init__"
+        if not any(part.startswith("_") for part in path.relative_to("src").parent.parts)
+        and (not path.stem.startswith("_") or path.stem == "__init__")
     )
     for path in sorted(paths):
         module_path = path.relative_to("src").with_suffix("")
