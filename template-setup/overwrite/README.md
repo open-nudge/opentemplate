@@ -53,7 +53,7 @@ ______________________________________________________________________
 
 ## Features
 
-__opentemplate__ is a … allowing you to:
+__opentemplate__ is a … with these features:
 
 - __Feature 1__: Description of the feature
 - __Feature 2__: Description of the feature
@@ -66,10 +66,10 @@ __opentemplate__ is a … allowing you to:
 ### Installation
 
 > [!TIP]
-> You can use your favorite package manager like
-> [`uv`](https://github.com/astral-sh/uv),
+> You can use your favorite package manager
+> (such as [`uv`](https://github.com/astral-sh/uv),
 > [`hatch`](https://github.com/pypa/hatch)
-> or [`pdm`](https://github.com/pdm-project/pdm)
+> or [`pdm`](https://github.com/pdm-project/pdm))
 > instead of `pip`.
 
 ```sh
@@ -128,7 +128,7 @@ Description of the example
 
 ## Contribute
 
-We welcome your contributions! Start here:
+We welcome your contributions. Start here:
 
 - [Code of Conduct](/CODE_OF_CONDUCT.md)
 - [Contributing Guide](/CONTRIBUTING.md)
@@ -139,9 +139,9 @@ We welcome your contributions! Start here:
 
 ## Legal
 
-- This project is licensed under the _Apache 2.0 License_ - see
+- _open-nudge_ licenses this project under the _Apache 2.0 License_ - see
     the [LICENSE](/LICENSE) file for details.
-- This project is copyrighted by _open-nudge_ - the
-    appropriate copyright notice is included in each file.
+- _open-nudge_ holds the copyright of this project - each file
+    includes its copyright notice.
 
 <!-- mkdocs remove end -->

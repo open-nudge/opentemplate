@@ -13,12 +13,8 @@ metadata:
     repository: "https://github.com/open-nudge/opentemplate" # templateskip
 ---
 
-## When
-
-- AFTER creating implementation in `/src`
-
 ## Where
 
-Implement testing functionality **ONLY** in the following paths:
+Write tests **ONLY** in these paths:
 
 - `/tests` directory

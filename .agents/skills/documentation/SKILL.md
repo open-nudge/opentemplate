@@ -13,13 +13,9 @@ metadata:
     repository: "https://github.com/open-nudge/opentemplate" # templateskip
 ---
 
-## When
-
-Do it AFTER creating implementation in `/src` and testing in `/tests`
-
 ## Where
 
-Create documentation **ONLY** in the following paths in the following order:
+Create documentation **ONLY** in these paths, in this order:
 
 1. Documentation FOR DEVELOPERS:
 
@@ -31,15 +27,15 @@ Create documentation **ONLY** in the following paths in the following order:
 2. Documentation FOR USERS:
 
     1. `README.md` - project description (**ONLY** sections
-        "Features" and "Quick Start/Usage")
+        "Features" and "Quick start", including "Usage")
     2. `docs/tutorials` - tutorials FOR USERS, see `docs/tutorials/README.md`
     3. `docs/how-to` - how-to guides FOR USERS, see `docs/how-to/README.md`
     4. `docs/explanations` - explanatory guides FOR USERS, see `docs/explanations/README.md`
 
 ## Notes
 
-- Public interface/API/Reference documentation will be CREATED
-    AUTOMATICALLY FROM `/src` DOCSTRINGS
+- The documentation build generates the public API reference
+    from `/src` docstrings
 
 ## Resources
 

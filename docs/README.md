@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 SPDX-FileContributor: szymonmaszke <github@maszke.co>
 
 SPDX-License-Identifier: Apache-2.0
@@ -7,16 +7,16 @@ SPDX-License-Identifier: Apache-2.0
 
 # Documentation
 
-Perform adaptations in the `mkdocs.yml` if you want to change
-the properties of the documentation (e.g. theme, title, and so on).
+Edit `mkdocs.yml` to change the properties of the documentation
+(such as the theme or title).
 
 ## Sections
 
 ### Provided
 
-The following sections are provided:
+The template provides these sections:
 
-- Reference - code reference, public API documentation, etc.,
+- Reference - code reference and public API documentation,
     __automatically generated from the codebase__
 - For contributors - how to contribute to the project, guidelines,
     governance and similar
@@ -30,7 +30,7 @@ The following sections are provided:
 ### Predefined
 
 Predefined sections (each in a separate folder)
-which you can fill up with your content:
+that you can fill with your content:
 
 - [`tutorials`](./tutorials/README.md)
 - [`how-tos`](./how-to/README.md)
@@ -40,20 +40,20 @@ which you can fill up with your content:
 > See the README.md in each folder for more details
 
 > [!NOTE]
-> If you do not need one of the above sections, you do not have to delete it.
-> These will not be included automatically if there is no content.
+> If you do not need one of these sections, you do not have to delete it:
+> the documentation skips sections without content.
 
 ### Advised
 
-Sections below are not predefined, nor mandatory, but you may consider adding
-them:
+The template does not predefine these optional sections, but you can
+add them:
 
-- About - general information about the project which may include:
+- About - general information about the project that can include:
     - History - history of the project (naming, milestones, fun facts)
     - Alternatives - similar software and comparisons
     - Benchmarks - performance, possibly compared to alternatives
 - FAQ - frequently asked questions
-- Hall of fame additions, which may include:
+- Hall of fame additions, which can include:
     - Testimonials - quotes from adopters
     - Case studies - detailed stories of adopters
     - Sponsorship - information about sponsors

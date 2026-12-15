@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -11,18 +11,16 @@ set -eu
 
 #######################################
 #
-# Create cookiecutter.json file.
+# Create the cookiecutter.json file.
 #
-# This code will create a proper file,
-# which is (usually) created
-# in GH Actions.
+# The template-setup workflow runs this script.
 #
-# See .github/actions/template-setup/action.yml
+# See .github/workflows/template-setup.yml
 #
 # Args:
 #   Pairs of key and value.
-#   Should provide an even number of arguments.
-#   WARNING: Arguments count is not verified
+#   Pass an even number of arguments.
+#   WARNING: the script does not check the argument count
 #
 #######################################
 

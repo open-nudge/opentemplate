@@ -6,8 +6,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Find all files with cog tags in a directory
-# This list is later used to provide a list of files to update
-# in pyproject.toml fix-generation and check-generation
+# fix-generation and check-generation in pyproject.toml use this list
+# as the files to update
 DIRECTORY="${1:-.}"
 
 git -C "${DIRECTORY}" grep -lz '\[\[\[cog' -- ':!uv.lock'

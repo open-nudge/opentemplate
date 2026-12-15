@@ -7,16 +7,16 @@ SPDX-License-Identifier: Apache-2.0
 
 # Release your project
 
-This section explains how to release a project based on `opentemplate`.
+Learn how to release a project based on `opentemplate`.
 
 Release when:
 
 - You are ready to share the project (publicly or privately).
-- Pipelines and `prek` checks have passed (tests, security, etc.).
+- Pipelines and `prek` checks have passed (such as tests and security).
 
 > [!CAUTION]
 > Push a signed tag;
-> everything else (including GitHub release) is automated.
+> automation handles everything else (including the GitHub release).
 
 Start here:
 

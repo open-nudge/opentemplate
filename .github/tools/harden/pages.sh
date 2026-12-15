@@ -8,7 +8,7 @@
 set -euo pipefail
 
 # Pages uses POST for creation and PUT for updates
-# Only a missing site (404) should trigger creation; propagate other failures.
+# Create a missing site (404); propagate other failures.
 if response=$(gh api --include "repos/{owner}/{repo}/pages"); then
     method=PUT
 elif [[ "${response}" =~ ^HTTP/[^[:space:]]+[[:space:]]404[[:space:]] ]]; then

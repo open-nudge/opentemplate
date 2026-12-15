@@ -7,49 +7,50 @@ SPDX-License-Identifier: Apache-2.0
 
 # GitHub Actions
 
-[GitHub Actions](https://github.com/features/actions) are used to run
-CI/CD pipelines.
+CI/CD pipelines run on
+[GitHub Actions](https://github.com/features/actions).
 
 > [!IMPORTANT]
-> No pipeline modifies the repository contents (e.g. no formatting is done),
-> it only verifies the compliance (e.g. linting) of source code.
+> No pipeline modifies the repository contents (for example, none runs a
+> formatter); pipelines check the compliance of source code instead
+> (for example, by linting).
 
 ## Pipelines
 
 > [!NOTE]
-> Configuration is stored in `.github` directory and `.github/workflows` specifically
+> The `.github` directory holds the configuration, in particular
+> `.github/workflows`
 
-Pipelines run approximately the same steps as `prek` hooks, the specific
-tooling functionality is located in various other documents such as
+Pipelines run about the same steps as `prek` hooks. Other documents describe
+the tools in detail, for example
 [legal](/docs/template/details/legal.md),
 [python](/docs/template/details/python.md),
-[other languages](/docs/template/details/other-languages.md),
-[prose](/docs/template/details/prose.md), etc.
+[other languages](/docs/template/details/other-languages.md)
+and [prose](/docs/template/details/prose.md).
 
 Features of note include:
 
-- each workflow starts with a semantic prefix defining its purpose
-    (e.g. `tests`, `security`, `docs`)
+- each workflow starts with a semantic prefix that defines its purpose
+    (such as `tests`, `security` or `docs`)
 
-- most of the workflows from each semantic group comes in two flavors:
+- most workflows in each semantic group come in two flavors:
 
-    - `<type>.yml` - analogous to check/linter of `type`, done for every push to
-        the pull request (usually ran __only if files of interest where changed__
-        in the pull request, e.g. `**.md` files for `markdown.yml`
+    - `<type>.yml` - the check (linter) of `type`, run on every push to
+        the pull request. It usually runs __only if the pull request changes
+        files of interest__, for example `**.md` files for `markdown.yml`
     - `_<type>.yml` - de facto implementation of the linter,
         called by `<type>.yml`
 
-- reusable (helper) workflows are prefixed with a single underscore
-    (`_<name>.yml`) (e.g. `_<type>.yml`, `_run-check.yml`)
+- reusable (helper) workflow names start with a single underscore
+    (`_<name>.yml`), such as `_<type>.yml` or `_run-check.yml`
 
-- `*-update.yml` workflows are ran periodically, see
+- `*-update.yml` workflows run periodically, see
     [scheduled jobs documentation](/docs/template/details/scheduled-jobs.md)
     for more details
 
 > [!NOTE]
-> This structure may not be present in all workflows, as some checks
-> should not be run on every push, in these cases only
-> `<type>.yml` might be present.
+> Some workflows do not follow this structure: some checks
+> do not run on every push, so only `<type>.yml` is present.
 
 ## Reusable workflows
 
@@ -58,71 +59,69 @@ Features of note include:
 - Improve security (as the source code is not modifiable
     by the repository owner)
 - Keep workflow implementations centralized in the OpenTemplate repository.
-    In generated repositories, reusable workflow references are pinned to the
-    latest OpenTemplate commit SHA when `harden.yml` runs.
+    In generated repositories, `harden.yml` pins reusable workflow references
+    to the latest OpenTemplate commit SHA.
 
-You might want to change the reusable workflows to local workflows
-if you:
+Switch to local workflows instead of reusable ones if you:
 
 - want to fully control your pipelines
-- want to host/adjust the pipeline yourself
+- want to host or adjust the pipeline yourself
 - do not want the pipelines to change behavior without your consent
 
 If so, check the [configuration](#configuration) section.
 
-## Special workflows
+## Notable workflows
 
-These workflows might be of special interest:
+These workflows are worth a closer look:
 
-- `release-test.yml` - runs the release (`_release.yml`) on PRs
-    without attesting or publishing anything
+- `release-test.yml` - runs the release (`_release.yml`) on PRs,
+    but does not attest or publish anything
 - `_run-check.yml` - runs __most of the checks__
     defined in `_<type>.yml` as a sort of centralized runner
-- `security-*` - ran on PRs and periodically to ensure the security
+- `security-*` - run on PRs and periodically to check the security
     of the project, see [security](/docs/template/details/security.md)
     section for more details
 
 ## Caching
 
-Centralized caching (create from `main` branch) is used for all workflows,
-after PR merge, the cache is updated (if needed) and stored.
+All workflows use a centralized cache (created from the `main` branch).
+After a PR merge, `cache.yml` updates (if needed) and stores the cache.
 
 Only `cache.yml` (and `template-setup.yml` for the initial commit)
-can write to the cache, `release.yml` does not use it at all
-(`cache-mode: "none"`), all other workflows use
+can write to the cache. `release.yml` does not use it at all
+(`cache-mode: "none"`), and all other workflows use
 [`cache-mode: "read"`](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#controlling-cache-access-with-cache-mode).
 
 > [!NOTE]
-> Cache is optimized on a per-workflow basis, each
-> having a minimal set of necessary dependencies.
+> Each workflow caches the minimal set of dependencies it needs.
 
 > [!TIP]
-> For source code check `cache.yml`
+> For the source code, check `cache.yml`
 
 ## Configuration
 
 > [!IMPORTANT]
-> Many of the features __can__ be controlled via `pyproject.toml` as described
-> in [configuration](#configuration) section.
+> You __can__ control many of the features in `pyproject.toml`, as the
+> [configuration](#configuration) section describes.
 
-### Changing workflows reusability
+### Change workflow reusability
 
-Scripts provided in `.github/reusability`:
+Scripts in `.github/reusability`:
 
 - `localize.sh` - changes pinned reusable workflow references
-    (pointing to `open-nudge/opentemplate`) to local workflows
+    (that point to `open-nudge/opentemplate`) to local workflows
 - `globalize.sh` - changes local workflows to reusable workflow references
     pinned to a commit SHA (by default, the latest `main` commit)
 
 Run `.github/reusability/localize.sh` or
 `.github/reusability/globalize.sh [directory] [skip_files] [repository] [commit_sha]`
-to apply the changes. The globalize script resolves the latest `main` commit
-when no SHA is supplied.
+to apply the changes. If you omit the SHA, the globalize script resolves the
+latest `main` commit.
 
 > [!CAUTION]
-> While `localize.sh` is safe to run, `globalize.sh` should be used with
-> caution, as it may incorrectly `globalize` local workflows/actions you have
-> added on top of the template provided functionality.
+> `localize.sh` is safe to run, but use `globalize.sh` with caution.
+> It can incorrectly `globalize` local workflows or actions you added on
+> top of the template.
 
 ## Code sources
 

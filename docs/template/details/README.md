@@ -7,19 +7,21 @@ SPDX-License-Identifier: Apache-2.0
 
 # Details
 
-This section covers specific parts of `opentemplate` in-depth;
-how they work and how to adjust them if needed.
+Learn how parts of `opentemplate` work
+and how to adjust them if needed.
 
 > [!CAUTION]
-> You don’t need to read this to use `opentemplate`, but a quick skim can be helpful.
+> You do not need to read this to use `opentemplate`,
+> but a quick skim can be helpful.
 
 Explore the topics:
 
 - [Security](security.md) – security measures and policies provided by `opentemplate`
-- [Tests](tests.md) – how Python testing is managed
+- [Tests](tests.md) – how Python testing works
 - [Python](python.md) – linters and quality checks
-- [Documentation](documentation.md) – building and validating docs
+- [Documentation](documentation.md) – docs build and checks
 - [GitHub Actions](github-actions.md) – CI setup and workflows
-- [Legal](legal.md) – licensing and copyright via [REUSE](https://reuse.software/)
-- [Prose](prose.md) – checks for docstrings, markdown etc.
-- [Other languages](other-languages.md) – QA for bash, JSON, etc.
+- [Legal](legal.md) – licensing and copyright with
+    [REUSE](https://reuse.software/)
+- [Prose](prose.md) – checks for docstrings, Markdown and other prose
+- [Other languages](other-languages.md) – QA for bash, JSON and other files

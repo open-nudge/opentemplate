@@ -5,13 +5,11 @@
 
 """Preprocess documentation files.
 
-Script below does the following:
-
 - Changes absolute GitHub links to mkdocs-compatible relative links,
     for example, `[link](/docs/file.txt)` to `[link](../file.txt)`
-    if the file is located in `/docs/tutorials`.
-- Allows users to remove block of markdown which look inconsistent
-    between `GitHub` and `MkDocs` rendering (removes everything between
+    if the file is in `/docs/tutorials`.
+- Removes blocks of markdown that look inconsistent
+    between `GitHub` and `MkDocs` rendering (everything between
     `"<!-- mkdocs remove start -->"`
     and `"<!-- mkdocs remove end -->"`).
 """
@@ -58,7 +56,7 @@ class _LinkReplacer:
         return f"[{match.group(1)}]({pathlib.Path(*new_link.parts[1:])})"
 
     def _subpath(self) -> None:
-        """Give a path, cuts it at the first occurrence of "docs".
+        """Cut the path at the first occurrence of "docs".
 
         Args:
             path: The path to cut.

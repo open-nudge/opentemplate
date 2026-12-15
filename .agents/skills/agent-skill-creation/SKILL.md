@@ -13,21 +13,17 @@ metadata:
     repository: "https://github.com/open-nudge/opentemplate" # templateskip
 ---
 
-Use this skill to DESCRIBE HOW AGENTS SHOULD USE THE PACKAGE.
-
-## When
-
-- AFTER creating implementation in `/src`, testing in `/tests` and documentation
+Use this skill to DESCRIBE HOW AGENTS USE THE PACKAGE.
 
 ## Where
 
-Write agents documentation of the package **ONLY** in the following path:
+Write the agent documentation of the package **ONLY** in this path:
 
 - `/src/<pkg>/.agents/skills/<pkg>/SKILL.md`
 
 ## Notes
 
-- It **SHOULD** be `SKILL.md` **ONLY** (no scripts, references or other files)
+- Write `SKILL.md` **ONLY** (no scripts, references or other files)
 - Describe HOW TO USE the package, NOT how to develop it
 
 ## Resources

@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -8,7 +8,7 @@
 # Change the name of all actions in a directory from X to Y
 # Usage:
 #  ./tools/update-actions-names.sh <X> <Y> [directory]
-# Ensure at least two arguments are provided
+# Check for at least two arguments
 if [ "$#" -lt 2 ]; then
     echo "Usage: $0 <X> <Y> [directory]"
     exit 1
@@ -27,7 +27,7 @@ for file in "${DIRECTORY}"/*.yml; do
         print;
     }' "${file}" > "${file}.tmp"
 
-    # Compare original and modified file, only replace if different
+    # Replace the original file if the modified one differs
     if ! cmp -s "${file}" "${file}.tmp"; then
         mv "${file}.tmp" "${file}"
         printf 'Updated: %s' "${file}"

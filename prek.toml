@@ -291,6 +291,20 @@ repo = "local"
   priority = 30
 
   [[repos.hooks]]
+  id = "code-of-conduct"
+  verbose = true
+  name = "<<<CHECK>>> Code of Conduct"
+  language = "fail"
+  entry = """
+  Changing the Code of Conduct (Contributor Covenant) is prohibited.
+  If you wish to change/remove it, please do so in a separate commit
+  and disable this check.
+  """
+  files = "^CODE_OF_CONDUCT.md$"
+  # Should never be touched, indifferent to all the checks
+  priority = 30
+
+  [[repos.hooks]]
   id = "commit"
   verbose = true
   name = "<<<CHECK>>> Commit"

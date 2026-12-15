@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 SPDX-FileContributor: szymonmaszke <github@maszke.co>
 
 SPDX-License-Identifier: Apache-2.0
@@ -7,9 +7,9 @@ SPDX-License-Identifier: Apache-2.0
 
 # Documentation scripts
 
-Place any `markdown` preprocessing scripts ran by `mkdocs` here.
+Place any `markdown` preprocessing scripts that `mkdocs` runs here.
 
 > [!TIP]
-> See `mkdocs.yml` section `plugins.gen-files.scripts` for more details
+> See the `plugins.gen-files.scripts` section of `mkdocs.yml` for details
 > and [`mkdocs-gen-files`](https://github.com/oprypin/mkdocs-gen-files)
-> for the script running plugin.
+> for the plugin that runs the scripts.

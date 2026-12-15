@@ -7,9 +7,9 @@ SPDX-License-Identifier: Apache-2.0
 
 # Release process
 
-To release a new version, push a tag of a `main` commit,
-signed with a GPG or SSH key added to your GitHub account,
-its message being the release notes:
+To release a new version, push a tag of a `main` commit.
+Sign the tag with a GPG or SSH key added to your GitHub account
+and use the release notes as its message:
 
 ```sh
 git tag --sign vX.Y.Z --message "<release notes>"
@@ -20,33 +20,32 @@ Repeat `--message` for more paragraphs, use `--file <notes.md>`
 or omit both to write the notes in your editor.
 
 > [!CAUTION]
-> Rulesets reject tags not shaped like `vX.Y.Z`
+> Rulesets reject tags that do not match `vX.Y.Z`
 > and tags pushed by anyone other than repository admins.
 
 > [!IMPORTANT]
-> Only tags whose signature GitHub verifies are released.
-> Lightweight, unsigned or unverifiable tags (signed with a key not added
-> to the tagger's GitHub account, or with gitsign) fail the release
-> before the package upload, so they never get a release.
-> Tags cannot be deleted, push a new version instead
+> Only tags whose signature GitHub verifies get a release.
+> Lightweight, unsigned or unverifiable tags (signed with gitsign or with
+> a key not added to the tagger's GitHub account) fail before the package
+> upload. You cannot delete tags, so push a new version instead
 > (see [tag verification](#tags)).
 
 The tag triggers all necessary pipelines, which create a draft
 [GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
 with all assets, upload the package to PyPI, and publish the release.
-Documentation is then pushed to `gh-pages` and deployed to GitHub Pages.
+Then they push the documentation to `gh-pages` and deploy it to GitHub Pages.
 
 > [!TIP]
-> Pull requests changing the release run it (`release-test.yml`)
+> Pull requests that change the release run it (`release-test.yml`)
 > without attesting or publishing anything.
 
 > [!NOTE]
-> Changelog (release description) will be automatically created by the pipelines.
-> The tag message (if any) is placed above it.
+> The pipelines create the changelog (release description)
+> and put the tag message (if any) before it.
 
 > [!CAUTION]
-> Do not create GitHub releases via `Releases` → `Draft a new release`.
-> Drafts trigger no workflows, therefore the release will be incomplete.
+> Do not create GitHub releases through `Releases` → `Draft a new release`.
+> Drafts trigger no workflows, so the release stays incomplete.
 
 > [!WARNING]
 > Merging to `main` __does not__ trigger package or documentation releases.
@@ -55,16 +54,16 @@ Documentation is then pushed to `gh-pages` and deployed to GitHub Pages.
 
 This project uses a __double versioning__ scheme based on [Semantic Versioning](https://semver.org/):
 
-- __Public version__ – The official release version (e.g., `v1.2.0`).
+- __Public version__ – The official release version (for example, `v1.2.0`).
 - __Python version__ – Automatically generated from commits
     and independent of the public version.
 
 ### Rationale
 
-Public versions are there to signify the release to the audience
-(mainly for marketing purposes), while the Python
-version ensures semantic consistency (needed by package users).
-This approach also enhances security by preventing automated
+Public versions announce the release to the audience
+(mainly for marketing purposes).
+The Python version keeps semantic consistency (needed by package users).
+This approach also improves security: it prevents automated
 `tag` pushes to `main` (no `bot` automerges).
 
 ### Public version
@@ -73,9 +72,10 @@ Public releases follow [Semantic Versioning](https://semver.org/) and trigger:
 
 - Package release to `PyPI` (__for public repositories__, versioned by Python version).
 - Documentation updates (versioned by `mike` on the `gh-pages` branch,
-    deployed to GitHub Pages via
+    deployed to GitHub Pages with
     [`actions/deploy-pages`](https://github.com/actions/deploy-pages)).
-- Artifact generation (e.g., [Software Bill of Materials](https://www.cisa.gov/sbom)).
+- Artifact generation (such as
+    [Software Bill of Materials (SBOM)](https://www.cisa.gov/sbom)).
 
 ### Python version
 
@@ -94,7 +94,7 @@ Managed automatically based on commit messages:
 Releases include only attested artifacts:
 
 - __Python package__ ([packaging guide](https://packaging.python.org/en/latest/tutorials/packaging-projects/)),
-    its wheel contains a CycloneDX SBOM of itself
+    its wheel has a CycloneDX SBOM of itself
     ([PEP 770](https://peps.python.org/pep-0770/), created by
     [python-sbom](https://github.com/tox-dev/python-sbom))
 
@@ -111,8 +111,8 @@ Releases include only attested artifacts:
     of the Python ones (vulnerabilities, licenses of `core` and `extras`):
 
     1. Python package with its `core`, `extras` and `dev` dependencies
-        per Python version and per OS
-        (via [CycloneDX](https://github.com/CycloneDX/cyclonedx-python))
+        per Python version and per operating system
+        (with [CycloneDX](https://github.com/CycloneDX/cyclonedx-python))
 
     1. GitHub Actions of the project and of the reusable workflows
         (extracted from `uses:` references, see `sbom-actions` in `pyproject.toml`)
@@ -121,26 +121,27 @@ Releases include only attested artifacts:
 
 - __Trivy configuration__ of these scans (`trivy-config-<commit SHA>.yaml`
     and `trivy-ignore-<commit SHA>.yaml`, copies of `.trivy.yaml` and
-    `.trivyignore.yaml`), so allowed licenses and ignored findings can be audited
+    `.trivyignore.yaml`), so you can audit allowed licenses and ignored findings
 
-- `<asset>.sigstore.jsonl` for every asset above: attestation bundles
-    ([actions/attest](https://github.com/actions/attest)) for offline verification
+- `<asset>.sigstore.jsonl` for every other asset: attestation bundles
+    ([`actions/attest`](https://github.com/actions/attest)) for offline verification
 
 ## Attestations
 
 > [!IMPORTANT]
-> Public/internal repositories created from `open-nudge/opentemplate`
-> (and private ones on GitHub Enterprise Cloud) satisfy SLSA L3 Build.
+> Public and internal repositories created from `open-nudge/opentemplate`
+> (and private ones on GitHub Enterprise Cloud) meet Build L3 of
+> Supply-chain Levels for Software Artifacts (SLSA).
 
 > [!WARNING]
 > Private repositories without GitHub Enterprise Cloud
 > (`NO_GITHUB_ENTERPRISE_CLOUD` variable set) do not have any SLSA
-> attestations, therefore are L0.
+> attestations, so they are L0.
 
-Every signed release asset is produced by an `open-nudge/opentemplate`
-reusable workflow and __attested within the same workflow__ by a separate job.
-Before attaching to the release each artifact is verified against the
-attestation of __its__ producing workflow:
+An `open-nudge/opentemplate` reusable workflow produces every signed release
+asset, and a separate job __in the same workflow__ attests it.
+Before the release workflow attaches an artifact, it checks the artifact
+against the attestation of the workflow that produced __it__:
 
 <!-- pyml disable-num-lines 8 line-length-->
 
@@ -152,44 +153,47 @@ attestation of __its__ producing workflow:
 | uv audit, Semgrep, zizmor, GuardDog, CodeQL SARIFs | `_release-sarifs.yml` |
 
 > [!NOTE]
-> Release notes (changelog) and documentation are not attested (their build
-> runs project __not open-nudge/opentemplate__ code), therefore not attached.
+> The release notes (changelog) and documentation have no attestation
+> (their build runs project code, __not `open-nudge/opentemplate`__ code),
+> so the release does not attach them.
 
-The release fails __if it contains any unexpected asset__.
+The release fails __if it has any unexpected asset__.
 
 > [!IMPORTANT]
-> The package is uploaded to PyPI only when all previous steps succeed,
-> and the release is published only afterwards, otherwise it stays a draft.
+> The workflow uploads the package to PyPI after all earlier steps succeed,
+> then publishes the release. If any step fails, the release stays a draft.
 > Published releases are
 > [immutable](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
-> (enabled by `harden.yml`): their assets and tag cannot be changed.
+> (enabled by `harden.yml`): nobody can change their assets and tag.
 
 The distributions carry
 [SLSA Build Provenance](https://slsa.dev/spec/v1.0/provenance)
 ([SLSA Build L3](https://slsa.dev/spec/v1.0/levels#build-l3)
-for attested releases, see [below](#attestations)).
+for attested releases, see [Attestations](#attestations)).
 
 > [!WARNING]
-> You need to run `harden.yml` before releasing, otherwise it will fail.
+> Run `harden.yml` before you release, otherwise the release fails.
 
 > [!NOTE]
 > `open-nudge/opentemplate` is SLSA L2 itself as it relies on its own build.
 
 > [!WARNING]
-> Only commits of the default branch (merged via reviewed pull requests)
-> are built. Follow default release approach of `open-nudge/opentemplate`
+> The release builds only commits of the default branch (merged through
+> reviewed pull requests). Follow the default release approach of
+> `open-nudge/opentemplate`.
 
 > [!WARNING]
-> Private repositories without GitHub Enterprise Cloud must opt out by
-> setting the `NO_GITHUB_ENTERPRISE_CLOUD` configuration variable to any
-> value, e.g. `true` (at the
-> [organization or repository level](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#defining-configuration-variables-for-multiple-workflows)),
-> otherwise their release fails. No attestations are created and attached then.
-> __This escape hatch is ignored for public and internal repositories.__
+> Private repositories without GitHub Enterprise Cloud must opt out,
+> otherwise their release fails. To opt out, set the
+> `NO_GITHUB_ENTERPRISE_CLOUD` configuration variable to any
+> value, for example `true` (at the
+> [organization or repository level](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables#defining-configuration-variables-for-multiple-workflows)).
+> The release then creates and attaches no attestations.
+> __This escape hatch has no effect on public and internal repositories.__
 
 ## Verifications
 
-To verify an artifact run the following:
+To check an artifact, run:
 
 ```sh
 gh attestation verify <asset> \
@@ -201,19 +205,19 @@ gh attestation verify <asset> \
   --deny-self-hosted-runners
 ```
 
-where `<signer>` comes from the table in previous section and
-`<sha>` is the template commit the project pins (`@<sha>` in its `.github/workflows`).
+where `<signer>` comes from the earlier table and `<sha>` is the template
+commit the project pins (`@<sha>` in its `.github/workflows`).
 
 > [!NOTE]
 > Drop `--bundle` to fetch the attestations from GitHub instead.
 
-The same command verifies files downloaded from PyPI (the provenance is bound
-to the digest). PyPI also hosts this provenance
+The same command verifies files downloaded from PyPI (the provenance
+identifies files by their digest). PyPI also hosts this provenance
 ([PEP 740](https://peps.python.org/pep-0740/))
 next to its publish attestation, signed by the project's `release.yml`
 (trusted publishing does not support reusable workflows,
-[pypi/warehouse#11096](https://github.com/pypi/warehouse/issues/11096)).
-Verify both with
+[`pypi/warehouse#11096`](https://github.com/pypi/warehouse/issues/11096)).
+Check both with
 [`pypi-attestations`](https://github.com/pypi/pypi-attestations):
 
 ```sh
@@ -222,43 +226,43 @@ pypi-attestations verify pypi \
   pypi:<asset>
 ```
 
-Ensure the commit belongs to the template (and not to a fork of it),
-the command below should output `ahead` or `identical`:
+Make sure the commit belongs to the template (and not to a fork of it).
+The following command must output `ahead` or `identical`:
 
 ```sh
 gh api repos/open-nudge/opentemplate/compare/<sha>...main --jq .status
 ```
 
-The wheel's own SBOM is covered by the wheel's digest (it is inside it),
-every other SBOM is additionally attested __against the wheel and source
-distribution__ (subject: distribution digest, predicate: the SBOM),
-__only after their provenance is verified__.
+The wheel's digest covers the wheel's own SBOM (the SBOM is inside the wheel).
+Every other SBOM also gets an attestation __against the wheel and source
+distribution__ (subject: distribution digest, predicate: the SBOM).
+The workflow creates it __only after it verifies the SBOM's provenance__.
 
-While the attestation of the SBOM file proves where the file came from,
-this one binds its content to the artifact you actually have:
-starting from the wheel's digest, verifiers (or policy engines) can verify:
+The attestation of the SBOM file proves where the file came from.
+This one binds its content to the artifact you have:
+from the wheel's digest alone, verifiers (or policy engines) can check:
 
-- its SBOMs without relying on file names
-- that the wheel was installed in the environment the SBOM describes.
+- its SBOMs, without relying on file names
+- that the SBOM describes an environment with the wheel installed.
 
 The bundles of the distributions include these attestations.
 
 > [!WARNING]
-> SBOMs are created in an environment where dependencies' code may run
-> (e.g. source distribution builds), therefore their __content__ is only as
-> trustworthy as the dependencies. The attestation proves which workflow
-> produced them, not that their content is correct.
+> The workflow creates SBOMs in an environment where dependencies' code can
+> run (for example, source distribution builds). Their __content__ is only
+> as trustworthy as the dependencies. The attestation proves which
+> workflow produced them, not that their content is correct.
 
-Verify them with
-`--signer-workflow` pointing to `_sbom.yml` and
+Check them with
+`--signer-workflow` set to `_sbom.yml` and
 `--predicate-type https://cyclonedx.org/bom`
 (or `https://spdx.dev/Document/v2.2` for the REUSE SBOM).
 
 The distributions also carry a
 [Verification Summary Attestation](https://slsa.dev/spec/v1.2/verification_summary)
-(VSA), created __after their build provenance is verified__
+(VSA), created __after their build provenance passes verification__
 (policy: `.github/actions/attestation-verify/action.yml` at `<sha>`).
-Its `inputAttestations` are the verified provenance statements
+Its `inputAttestations` list the verified provenance statements
 (digest of the signed in-toto statement, not of the bundle):
 
 ```sh
@@ -283,10 +287,10 @@ gh attestation verify <asset> \
 It outputs `["SLSA_BUILD_LEVEL_3"]`
 (`["SLSA_BUILD_LEVEL_2"]` for `open-nudge/opentemplate` itself).
 
-As published releases are immutable (see [above](#attestations)),
-GitHub additionally creates a
+As published releases are immutable (see [Attestations](#attestations)),
+GitHub also creates a
 [release attestation](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
-of the tag, its commit and the release assets. Verify the release
+of the tag, its commit and the release assets. Check the release
 and a downloaded asset with:
 
 ```sh
@@ -296,16 +300,17 @@ gh release verify-asset <tag> <asset> --repo <owner>/<repo>
 
 > [!NOTE]
 > These prove the asset belongs to the published release, __not which workflow
-> produced it__, use them alongside `gh attestation verify`.
-> __Source code archives generated by GitHub cannot be verified this way__
+> produced it__. Use them alongside `gh attestation verify`.
+> __This check does not work for source code archives generated by GitHub__
 > ([docs](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity)).
 
 ### Tags
 
 `release.yml` releases only tags whose signature GitHub verifies
-(GPG or SSH key added to the tagger's GitHub account), checked via the
+(GPG or SSH key added to the tagger's GitHub account).
+It checks the signature with the
 [Git tags API](https://docs.github.com/en/rest/git/tags)
-before creating the release. Check a tag the same way with:
+before it creates the release. Check a tag the same way with:
 
 ```sh
 sha="$(gh api repos/<owner>/<repo>/git/ref/tags/<tag> --jq .object.sha)"
@@ -314,8 +319,8 @@ gh api "repos/<owner>/<repo>/git/tags/${sha}" --jq .verification
 
 ## Changelog
 
-Generated via [git-cliff](https://github.com/orhun/git-cliff)
-(configured in `pyproject.toml`) and:
+[git-cliff](https://github.com/orhun/git-cliff)
+(configured in `pyproject.toml`) generates the changelog:
 
 - The latest version's changelog becomes the release description.
 - `CHANGELOG.md` inside the repository links to GitHub releases
@@ -323,8 +328,8 @@ Generated via [git-cliff](https://github.com/orhun/git-cliff)
 The changelog includes:
 
 - Public version, date, and comparison link
-- Commit statistics (e.g., how many commits done by human compared to bots,
-    types of commit like security, tests, legal etc.)
+- Commit statistics (such as commits by humans compared to bots,
+    and commit types, for example security, tests and legal)
 - Python changes (Breaking, Features, Security fixes, Fixes, Bots);
     security fixes are `fix` commits with a `CVE` or `GHSA` ID in the title,
     linked to its advisory
@@ -336,7 +341,7 @@ The changelog includes:
 
 ## Customization
 
-This process can be adjusted by editing:
+To adjust this process, edit:
 
 - `.github/workflows/release.yml`
 
@@ -344,16 +349,16 @@ This process can be adjusted by editing:
 
     1. `[tool.git-cliff]` – Changelog settings
 
-    1. `[dependency-groups]` → `dev-release` – changing SBOM dependencies
+    1. `[dependency-groups]` → `dev-release` – SBOM dependencies
 
 > [!IMPORTANT]
 > Reusable workflows run from the template commit pinned in
-> `.github/workflows` (`@<sha>`), editing their local copies has no effect.
-> Distributions are built with that commit's `pyproject.toml` as well,
-> only `[project]` comes from the project (other build settings,
-> e.g. `[tool.hatch]` or `hatch.toml`, are ignored).
+> `.github/workflows` (`@<sha>`), so changes to their local copies have no
+> effect. The distribution build also uses that commit's `pyproject.toml`,
+> except for `[project]`, which comes from the project. It ignores the
+> project's other build settings, such as `[tool.hatch]` or `hatch.toml`.
 > To change them, fork the template and point `uses:` to the fork
-> (attestations are then signed by the fork's workflows).
+> (the fork's workflows then sign the attestations).
 
 ## Code sources
 

@@ -7,15 +7,15 @@ SPDX-License-Identifier: Apache-2.0
 
 # Support
 
-## Code Of Conduct violations
+## Code of Conduct violations
 
-If you noticed anyone violating the [Code of Conduct](./CODE_OF_CONDUCT.md),
+If you notice a violation of the [Code of Conduct](./CODE_OF_CONDUCT.md)
 in this repository, report it directly to the project maintainers:
 
-- __Publicly:__ mentioning via `@` (e.g. `@maintainer-user-name`) under the issue
-    or pull request where the violation occurred.
-- __Anonymously:__ Sending an email to the address of the repository owner
-    as provided on their GitHub profile.
+- __Publicly:__ mention them with `@` (such as `@maintainer-user-name`)
+    under the issue or pull request where the violation occurred.
+- __Anonymously:__ send an email to the repository owner at the address
+    on their GitHub profile.
 
 <!-- vale off -->
 
@@ -28,13 +28,13 @@ in this repository, report it directly to the project maintainers:
 
 ## Project information
 
-To find project-related support, check the following resources:
+For project support, check these resources:
 
-- To learn more about using this project, see the
+- To learn how to use this project, see the
     [__documentation__](https://open-nudge.github.io/opentemplate).
-- To discuss the project, you can join the
-    [__discussions__](https://github.com/open-nudge/opentemplate/discussions).
-    and follow the provided template.
-- To report a bug or request a feature, you can
+- To discuss the project, join the
+    [__discussions__](https://github.com/open-nudge/opentemplate/discussions)
+    and follow the category template.
+- To report a bug or ask for a feature,
     [__open an issue__](https://github.com/open-nudge/opentemplate/issues)
-    and follow the provided template.
+    and follow the issue template.

@@ -20,7 +20,7 @@ IFS=',' read -r -a skip_array <<< "${skip_files}"
 find "${directory}" -type f -name '*.yml' -print0 | while IFS= read -r -d '' file; do
     [[ -f "${file}" ]] || continue  # Skip if no files match
 
-    # Check if file should be skipped
+    # Check whether to skip the file
     for skip in "${skip_array[@]}"; do
         if [[ "$(basename "${file}")" = "${skip}" ]]; then
             printf 'Skipped: %s\n' "${file}"
@@ -43,7 +43,7 @@ find "${directory}" -type f -name '*.yml' -print0 | while IFS= read -r -d '' fil
         print;
     }' "${file}" > "${file}.tmp"
 
-    # Compare original and modified file, only replace if different
+    # Replace the original file if the modified one differs
     if ! cmp -s "${file}" "${file}.tmp"; then
         mv "${file}.tmp" "${file}"
         printf 'Updated: %s\n' "${file}"

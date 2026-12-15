@@ -7,10 +7,10 @@ SPDX-License-Identifier: Apache-2.0
 
 # Tips and tricks
 
-This guide provides useful tips for working with the `opentemplate`-based projects.
+This guide gives tips for projects based on `opentemplate`.
 
-## Committing
+## Commit changes
 
 > [!IMPORTANT]
-> You can use `git commit` normally; `prek` will not allow you commit
-> without passing all the checks.
+> Run `git commit` as usual; `prek` blocks the commit until all checks
+> pass.

@@ -7,4 +7,4 @@ SPDX-License-Identifier: Apache-2.0
 
 # Roadmap
 
-- Continue evaluating Python type checkers as their ecosystem support matures.
+- Continue to assess Python type checkers as their ecosystem support matures.

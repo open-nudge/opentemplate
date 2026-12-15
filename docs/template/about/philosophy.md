@@ -1,11 +1,11 @@
 <!--
-SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 SPDX-FileContributor: szymonmaszke <github@maszke.co>
 
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# `opentemplate` Philosophy
+# `opentemplate` philosophy
 
 ## Open
 
@@ -14,14 +14,14 @@ and voice opinions.
 
 ## Ethical nudging
 
-Encourages best practices by:
+Encourages secure, tested and documented code with:
 
-- Simplifying setup
-- Reducing cognitive load (e.g., commit scope automation)
-- Providing sensible defaults
-- Making skipping best practices harder than following them
-- Keeping explanations concise
-- Automating reliably
+- Quick setup
+- Lower cognitive load (for example, automated commit scopes)
+- Sensible defaults
+- Practices that are easier to follow than to skip
+- Concise explanations
+- Reliable automation
 
 > [!NOTE]
 > Inspired by [nudge theory](https://en.wikipedia.org/wiki/Nudge_theory).
@@ -29,26 +29,26 @@ Encourages best practices by:
 ## Adjustable
 
 No one-size-fits-all is possible. `opentemplate`
-enables intuitive customization by:
+enables intuitive customization with:
 
 - Centralized config (`pyproject.toml`)
-- Documented examples of adjustments provided
+- Documented examples of adjustments
 - Forkable for full control
 
 ## Secure
 
-Integrates `devsecops` best practices (inspired by Python, Go) if:
+Integrates `devsecops` practices (inspired by Python and Go) if:
 
 - No added developer burden
 - Benefits greatly outweigh daily usage costs
 
-## State-of-the-Art practices
+## Modern practices
 
-Follows modern best practices under the following conditions:
+Follows practices that are:
 
 - Derived from reliable sources
 - Not overly experimental
 - Aligned with core principles
 
 > [!CAUTION]
-> Some practices may be opinionated and should be adjusted.
+> Adjust the opinionated practices to your needs.

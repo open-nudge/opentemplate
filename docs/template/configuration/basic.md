@@ -11,7 +11,7 @@ This guide covers essential adjustments to the template.
 
 > [!CAUTION]
 > Keep changes minimal to simplify updates.
-> If your changes relate to a specific section, you may want to
+> If your changes relate to a specific section,
 > consult [details documentation](../details/index.md).
 
 ## Project metadata
@@ -24,27 +24,27 @@ Declare package metadata directly in the `[project]` table of
 - __Keywords__ – Edit `[project].keywords`.
 - __Classifiers__ – Edit `[project].classifiers`.
 - __Nested Metadata__ – Configure optional dependencies, scripts,
-    GUI scripts, and entry points in the corresponding `[project]` fields.
+    GUI scripts, and entry points in their `[project]` fields.
 
 ## Tool configuration
 
-Development and tool adjustments are made in `pyproject.toml`, which controls:
+Make development and tool adjustments in `pyproject.toml`, which controls:
 
 - __Developer Dependencies__ – Managed in `[dependency-groups]`
     (each dependency prefixed by `dev`).
-- __Tool Settings__ – Configures tools like
+- __Tool Settings__ – Configures tools such as
     [`ruff`](https://docs.astral.sh/ruff/configuration/)
-    section `[tool.<name-of-tool>]`.
+    in the `[tool.<name-of-tool>]` section.
 - __Developer Commands__ – Defined under `[tool.poe.tasks]`
-    (usually `check-<type>` or `fix-<type>`).
+    (such as `check-<type>` or `fix-<type>`).
 
 > [!NOTE]
-> Tool sections are ordered by importance and assumed frequency of change.
+> The file orders tool sections by importance and expected frequency of change.
 
 ## `prek`
 
-Some tools not integrated with `pyproject.toml` can be configured
-by editing `prek.toml`.
+Edit `prek.toml` to configure tools that do not integrate with
+`pyproject.toml`.
 
 > [!TIP]
 > Non-`pyproject.toml` configurations are at the beginning of the file.
@@ -53,25 +53,26 @@ More details: [prek documentation](https://prek.j178.dev/configuration/)
 
 ## GitHub Actions
 
-`opentemplate` minimizes manual GitHub Actions configuration, allowing
-modifications through `pyproject.toml`.
+`opentemplate` minimizes manual GitHub Actions configuration,
+so you can make changes through `pyproject.toml`.
 
-To add or edit actions, edit files in `.github/workflows/` folder.
+To add or change actions, edit the files in the `.github/workflows/` folder.
 
 > [!TIP]
 > See [GitHub Actions Guide](../details/github-actions.md) for more information.
 
 ## Other adjustments
 
-For other modifications, check:
+For other changes, check:
 
-- Relevant documentation sections (mostly [details documentation](../details/index.md)).
+- Relevant documentation sections (start with the
+    [details documentation](../details/index.md)).
 - [FAQ](../about/faq.md) for general questions.
 - [Tips and Tricks](../about/tips-and-tricks.md)
 
 > [!IMPORTANT]
 > __Need Help?__ Search the docs for specific files or directories.
-> If you can’t find what you need, please
+> If you cannot find what you need,
 > [open an issue](https://github.com/open-nudge/opentemplate/issues).
 
 ## Code sources
