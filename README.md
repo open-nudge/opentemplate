@@ -180,8 +180,8 @@ __opentemplate__ is a Python template which is:
 - __Reusable workflows__: OpenTemplate tests its own workflow changes through
     local references. The `harden.yml` workflow converts those references to
     `open-nudge/opentemplate/.github/workflows/<workflow>.yml@<commit-SHA>`
-    calls to the latest OpenTemplate
-    `main` commit, so generated repositories receive pinned pipeline updates.
+    calls to the latest OpenTemplate release,
+    so generated repositories receive pinned pipeline updates.
 - __Pinned dependencies__: the template pins all dependencies
     (GitHub Actions, `prek` and `uv.lock`) to specific versions, and
     [Dependabot](https://docs.github.com/en/code-security/dependabot)

@@ -123,6 +123,23 @@ jobs:
       - name: "Setup dev environment"
         run: >
           uv run poe setup
+      # Generated repositories pin workflows to the template (see harden.yml)
+      - name: "Globalize workflows"
+        run: >
+          .github/reusability/globalize.sh
+      - name: "Check workflows are pinned to the template"
+        run: >
+          ! grep -rnE 'uses: "[^"]*/\.github/' .github --include='*.yml'
+          | grep -v '"open-nudge/opentemplate/'
+      - name: "Check GitHub Actions"
+        env:
+          # Used by zizmor online audits
+          GH_TOKEN: "${{ github.token }}"
+        run: >
+          uv run poe check-github .
+      - name: "Check markdown"
+        run: >
+          uv run poe check-markdown
 
   prek-test:
     name: "prek"

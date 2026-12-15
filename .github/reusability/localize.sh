@@ -11,7 +11,7 @@
 
 directory="${1:-.github}"
 skip_files="${2:-}" # Comma-separated list of files to skip
-repo="${3:-open-nudge/opentemplate}" # Customizable repository reference
+repo="${3:-open-nudge/opentemplate}" # Customizable, not renamed by template setup (templateskip)
 
 IFS=',' read -r -a skip_array <<< "${skip_files}"
 

@@ -11,17 +11,25 @@
 
 directory="${1:-.github}"
 skip_files="${2:-}" # Comma-separated list of files to skip
-repo="${3:-open-nudge/opentemplate}" # Customizable repository reference
+repo="${3:-open-nudge/opentemplate}" # Customizable, not renamed by template setup (templateskip)
 ref="${4:-}"
 comment=""
 
 if [[ -z "${ref}" ]]; then
-    remote_ref="$(git ls-remote "https://github.com/${repo}.git" refs/heads/main)"
+    # Redirects to the latest release, the tag is the last part of its URL
+    latest="$(curl --fail --silent --show-error --location --output /dev/null \
+        --write-out '%{url_effective}' "https://github.com/${repo}/releases/latest")"
+    tag="${latest##*/}"
+    # Annotated tags list the commit they point to (^{}) after the tag itself
+    remote_refs="$(git ls-remote "https://github.com/${repo}.git" \
+        "refs/tags/${tag}" "refs/tags/${tag}^{}")"
+    remote_ref="${remote_refs##*$'\n'}"
     ref="${remote_ref%%$'\t'*}"
-    if [[ -z "${ref}" ]]; then
-        printf 'Unable to resolve the latest commit on %s main\n' "${repo}" >&2
+    if [[ -z "${tag}" || -z "${ref}" ]]; then
+        printf 'Unable to resolve the latest release of %s\n' "${repo}" >&2
         exit 1
     fi
+    comment="# ${tag}"
 else
     comment="# zizmor: ignore[unpinned-uses]"
 fi

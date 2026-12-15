@@ -60,7 +60,7 @@ Features of note include:
     by the repository owner)
 - Keep workflow implementations centralized in the OpenTemplate repository.
     In generated repositories, `harden.yml` pins reusable workflow references
-    to the latest OpenTemplate commit SHA.
+    to the commit SHA of the latest `opentemplate` release.
 
 Switch to local workflows instead of reusable ones if you:
 
@@ -111,12 +111,12 @@ Scripts in `.github/reusability`:
 - `localize.sh` - changes pinned reusable workflow references
     (that point to `open-nudge/opentemplate`) to local workflows
 - `globalize.sh` - changes local workflows to reusable workflow references
-    pinned to a commit SHA (by default, the latest `main` commit)
+    pinned to a commit SHA (by default, of the latest release)
 
 Run `.github/reusability/localize.sh` or
 `.github/reusability/globalize.sh [directory] [skip_files] [repository] [commit_sha]`
 to apply the changes. If you omit the SHA, the globalize script resolves the
-latest `main` commit.
+commit of the latest release.
 
 > [!CAUTION]
 > `localize.sh` is safe to run, but use `globalize.sh` with caution.

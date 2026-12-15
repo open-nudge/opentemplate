@@ -96,9 +96,9 @@ __Extend it with project-specific security information.__
 
 <!-- pyml disable-num-lines 5 line-length-->
 
-| Component | Applicability | Description of Importance                                                                                                                                                                                                                |
-| --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| template  | Critical      | Base GitHub template of the repository by `opennudge`. Sets up the initial security posture (pipelines, prek, practices and hardening). See [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate) for more information |
+| Component | Applicability | Description of Importance                                                                                                                                                                                                                                 |
+| --------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| template  | Critical      | Base GitHub template of the repository by `opennudge`. Sets up the initial security posture (pipelines, prek, practices and hardening). See [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate) [](templateskip) for more information |
 
 ## Project compliance
 
@@ -125,7 +125,8 @@ You can reach out to us through
 [Private Security Reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
 or through:
 
-- means of communication provided at the account level [here](https://github.com/open-nudge)
+- means of communication provided on the
+    [account page](https://github.com/open-nudge)
 - an issue in the repository (somebody will get back to you)
 
 ### Ecosystem
