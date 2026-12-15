@@ -78,6 +78,7 @@ jobs:
         run: >
           rm -rf
           template-setup
+          .github/actions/template-setup
           .github/workflows/template-setup.yml
           .github/workflows/template-test.yml
       - name: "Setup git credentials"

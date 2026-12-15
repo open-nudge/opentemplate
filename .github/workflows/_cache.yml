@@ -83,7 +83,7 @@ jobs:
       python-version: "${{ matrix.python-version }}"
       os: "${{ matrix.os.name }}"
       additional-allowed-endpoints: "${{ matrix.os.endpoints }}"
-      ref: "${{ github.event.inputs.ref }}"
+      ref: "${{ inputs.ref }}"
 
   dev:
     name: "Dev | ${{ matrix.group}}"
@@ -119,5 +119,5 @@ jobs:
     uses: "$/.github/workflows/_cache-run.yml"
     with:
       group: "${{ matrix.group }}"
-      ref: "${{ github.event.inputs.ref }}"
+      ref: "${{ inputs.ref }}"
 ...

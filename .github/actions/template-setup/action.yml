@@ -72,7 +72,6 @@ runs:
         OWNER: "${{ inputs.owner }}"
         TEMPLATE_DESCRIPTION: "${{ inputs.template-description }}"
         DESCRIPTION: "${{ inputs.description }}"
-        SKIP_N_LINES: "6"
         EXCLUDE_LIST: >
           ./docs/template
           ./.cache
@@ -87,7 +86,6 @@ runs:
         "${OWNER}"
         "${TEMPLATE_DESCRIPTION}"
         "${DESCRIPTION}"
-        "${SKIP_N_LINES}"
         "${EXCLUDE_LIST}"
     - name: "Skill setup"
       env:
@@ -167,7 +165,8 @@ runs:
       continue-on-error: true
       shell: "bash"
       run: >
-        uv run --no-sync poe -v fix-markdown $(git diff --name-only -- '*.md')
+        uv run --no-sync poe -v fix-markdown
+        $(git diff --name-only --diff-filter=d -- '*.md' ':!template-setup' ':!.agents')
     - name: "Make all files executable"
       shell: "bash"
       run: >
