@@ -8,12 +8,12 @@ SPDX-License-Identifier: Apache-2.0
 # Release checklist
 
 > [!NOTE]
-> While automation handles most of the release process,
-> some details specific to your project require manual updates.
+> Automation handles most of the release process,
+> but you update some details of your project by hand.
 
 ## [README](../../index.md)
 
-1. Update __`Features`__ section with ~5 key points.
+1. Update the __`Features`__ section with ~5 key points.
 
 1. Keep __`Usage`__ clear and concise.
 
@@ -23,10 +23,10 @@ SPDX-License-Identifier: Apache-2.0
 
     1. Common task
 
-    1. Advanced/expert-level usage
+    1. Advanced and expert-level usage
 
 > [!CAUTION]
-> Review [README](../../index.md) after changes to ensure coherence.
+> Review the [README](../../index.md) after changes to keep it coherent.
 
 ## Project metadata
 
@@ -41,33 +41,32 @@ SPDX-License-Identifier: Apache-2.0
 
 > [!TIP]
 > For public projects after the first release, remove the repository
-> and documentation entries of `exclude` in `lychee.toml` to validate all links.
+> and documentation entries of `exclude` in `lychee.toml` to check all links.
 
 ## Documentation
 
 > [!CAUTION]
-> Adjust `/docs` structure and content as needed.
+> Adjust the `/docs` structure and content to your project.
 
-You should consult the [documentation guide](../details/documentation.md)
+Consult the [documentation guide](../details/documentation.md)
 for more details.
 
 > [!NOTE]
-> Content in folders like `/docs/tutorials` is auto-included via
 > [`mkdocs-awesome-pages`](https://github.com/lukasgeiter/mkdocs-awesome-pages-plugin)
-> if any content is present there.
+> adds any content in folders such as `/docs/tutorials` to the documentation.
 
 > [!CAUTION]
-> Manually validate `mkdocs.yml` and generated docs.
+> Check `mkdocs.yml` and the generated docs by hand.
 
 ## Security
 
-- Verify and update `CODEOWNERS`
+- Check and update `CODEOWNERS`
     ([docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)).
 - Complete `TBD` sections in `SECURITY-SELF-ASSESSMENT.md`
-    ([CNCF guide](https://tag-security.cncf.io/community/assessments/guide/self-assessment/#non-goals)).
+    ([guide by the Cloud Native Computing Foundation](https://tag-security.cncf.io/community/assessments/guide/self-assessment/#non-goals)).
 - __Optional:__ Add more contact details to [`SECURITY.md`](../../SECURITY.md).
 
 ## Documents
 
-- Ensure `ROADMAP.md` outlines plans for the next release (if applicable).
+- Make sure `ROADMAP.md` outlines plans for the next release (if you keep it).
 - __Optional:__ Add more governance details to [`GOVERNANCE.md`](../../GOVERNANCE.md).

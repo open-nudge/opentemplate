@@ -7,4 +7,4 @@ SPDX-License-Identifier: Apache-2.0
 
 # Scripts
 
-Directory reserved for console script target files.
+Directory reserved for target files of console scripts.

@@ -24,7 +24,8 @@ if [[ ${#files[@]} -lt 1 ]]; then
     exit 1
 fi
 
-# Snapshot repository-owned IDs only; inherited rulesets are never replaced.
+# Snapshot IDs of repository-owned rulesets; the script never replaces
+# inherited ones.
 existing=$(gh api --paginate "repos/{owner}/{repo}/rulesets?includes_parents=false&per_page=100" --jq '.[].id')
 
 for file in "${files[@]}"; do
@@ -35,7 +36,7 @@ for file in "${files[@]}"; do
         | gh api --method POST "repos/{owner}/{repo}/rulesets" --input -
 done
 
-# Only start deleting once every replacement has been created successfully.
+# Delete the old rulesets after the loop creates every replacement.
 for id in ${existing}; do
     gh api --method DELETE "repos/{owner}/{repo}/rulesets/${id}"
 done

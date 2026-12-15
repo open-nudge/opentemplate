@@ -14,7 +14,7 @@ As the project's core language, `Python` undergoes the most extensive linting.
 
 ## Checks and fixes
 
-The following tools are used, in order:
+The checks run these tools, in order:
 
 - __Code formatting and linting:__ [`ruff`](https://github.com/astral-sh/ruff)
     (all checks enabled by default)
@@ -28,7 +28,7 @@ The following tools are used, in order:
 You can configure most of the settings in `pyproject.toml`
 (see [Configuration](../configuration/index.md)), for example:
 
-- __Lower docstring coverage threshold:__ Adjust `fail-under`
+- __Lower the docstring coverage threshold:__ Adjust `fail-under`
     in `[tool.interrogate]`.
 
 ## Code sources

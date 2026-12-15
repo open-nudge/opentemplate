@@ -7,14 +7,14 @@ SPDX-License-Identifier: Apache-2.0
 
 # Configuration
 
-Routine package metadata is declared directly in the `[project]` table of
+Declare package metadata directly in the `[project]` table of
 `pyproject.toml`. uv resolves dependency declarations into `uv.lock`;
 `prek.toml` and workflows configure development tools and CI.
 
 Start here:
 
 - [Basic](basic.md) – common settings for most use cases
-- [Advanced](advanced.md) – for adding tool groups or complex changes
+- [Advanced](advanced.md) – add tool groups or make complex changes
 
 > [!TIP]
 > For deeper insight and easier adjustments,

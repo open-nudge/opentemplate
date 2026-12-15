@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: © 2025 open-nudge <https://github.com/open-nudge>
+SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
 SPDX-FileContributor: szymonmaszke <github@maszke.co>
 
 SPDX-License-Identifier: Apache-2.0
@@ -14,16 +14,16 @@ This document describes the roles and responsibilities of the maintainers.
 - We welcome all contributors and maintainers,
     see [CONTRIBUTING.md](CONTRIBUTING.md) on __any project-related topics__.
 - _open-nudge_ reserves the right to make final
-    decisions on the project (the roadmap, features, releases,
-    general project direction and so on)
+    decisions on the project (such as the roadmap, features, releases
+    and general project direction)
 
 ## Roles
 
-- __External contributors__ - anyone who is not a maintainer (can submit PRs,
-    issues, and so on)
+- __External contributors__ - anyone who is not a maintainer (can submit PRs
+    and issues)
 - __Maintainers__ - people who have write access to the repository (can merge
-    PRs, open/close issues and so on)
-- __Specific roles__ (e.g. release manager, security leader) are under
+    PRs, open and close issues)
+- __Specific roles__ (such as release manager or security leader) are under
     the discretion of _open-nudge_
 
 ## Questions

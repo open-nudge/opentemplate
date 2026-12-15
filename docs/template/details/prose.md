@@ -8,46 +8,50 @@ SPDX-License-Identifier: Apache-2.0
 # Prose
 
 This document covers non-code aspects of `opentemplate`,
-including prose checks, documentation, and related files.
+such as prose checks, documentation, and related files.
 
-## Checks and Fixes
+## Checks and fixes
 
 ### Markdown
 
 Markdown is the primary format for project documentation.
-The following tools ensure consistency and quality:
+These tools format and check it:
 
 - __Formatting:__ [`mdformat`](https://github.com/hukkin/mdformat)
 - __Linting:__ [`pymarkdownlnt`](https://github.com/jackdewinter/pymarkdown)
     (similar to [`markdownlint`](https://github.com/DavidAnson/markdownlint))
 - __Dead link checking:__ [`lychee`](https://github.com/lycheeverse/lychee)
-    (`prek` only, skipped in GitHub Actions as hosts often block CI runners,
+    (runs in `prek`, not in GitHub Actions, as hosts often block CI runners;
     configured in `lychee.toml`)
 
 ### `vale`
 
 [`vale`](https://github.com/errata-ai/vale) checks writing style and grammar.
 `prek` and GitHub Actions run it on any text files
-(__internet access is required__).
+(__it needs internet access__).
+It also runs the [`vale-llm-slop`](https://github.com/Syntaf/vale-llm-slop)
+styles. `Slop` flags phrases typical of LLM-written text.
+`STE` applies Simplified Technical English (ASD-STE100) rules to Markdown
+(for example, `must` and `can` instead of `should` and `may`).
 
 > [!TIP]
 > To exclude specific checks, update `.vale.ini` instead of `pyproject.toml`.
 > See [Vale's documentation](https://vale.sh/docs/vale-ini) for details.
 
 > [!CAUTION]
-> Many of the findings of type `suggestion` and `warning`
-> __will be false positives__. Use your judgment when addressing them.
+> Many findings of type `suggestion` and `warning`
+> __will be false positives__. Use your judgment when you address them.
 
-## Documentation Files
+## Documentation files
 
 - __`ROADMAP.md`__ – Planned features and changes.
     __Update before each release or remove.__
 - __`ADOPTERS.md`__ – List of project adopters, categorized.
 - __`ANNOUNCEMENTS.md`__ – Updates on releases, discussions, and other project news.
-- __`CONTRIBUTING.md`__ – Guidelines for contributing.
+- __`CONTRIBUTING.md`__ – How to contribute.
 - __`SUPPORT.md`__ – Support channels and Code of Conduct information.
 
-## Code Sources
+## Code sources
 
 - `pyproject.toml`
 - `prek.toml`

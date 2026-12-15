@@ -15,12 +15,8 @@ metadata:
 
 Use this skill TO CREATE SOURCE CODE.
 
-## When
-
-- AFTER defining a set of indispensable dependencies
-
 ## Where
 
-Implement functionality **ONLY** in the following paths:
+Write the code **ONLY** in these paths:
 
 - `/src` directory and its subdirectories

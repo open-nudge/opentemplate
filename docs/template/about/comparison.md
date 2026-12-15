@@ -5,15 +5,14 @@ SPDX-FileContributor: szymonmaszke <github@maszke.co>
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Comparing `opentemplate` to similar tools
+# Compare `opentemplate` to similar tools
 
 This guide compares [`open-nudge/opentemplate`](https://github.com/open-nudge/opentemplate)
-with similar technologies, including templates, libraries, and platforms.
-While the overview is opinionated, we encourage you to verify details
-independently.
+with similar templates, libraries, and platforms.
+This overview reflects our opinion, so check the details yourself.
 
 > [!NOTE]
-> If you spot inaccuracies, please open an issue or pull request with corrections.
+> If you spot inaccuracies, open an issue or pull request with corrections.
 
 ## Feature comparison
 
@@ -28,28 +27,27 @@ The following table compares `opentemplate` to similar tools:
 | **Free**                | ✅                                                                      | ✅                                                       | ✅                                                                                              | ✅                                                                                          |
 | **Actively Maintained** | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
 | **Security-Focused**    | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
-| **Latest Tooling**      | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
+| **Latest Tools**        | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
 | **Mature**              | ❌                                                                      | ✅                                                       | ❌                                                                                              | ✅                                                                                          |
 | **Unified Config**      | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
 | **GitHub-Centric**      | ✅                                                                      | ❌                                                       | ❌                                                                                              | ❌                                                                                          |
 
 ### Key notes
 
-- **Free**: No extra cost for advanced features, but GitHub pricing may apply.
-- **Latest Tooling**: Uses best-in-class tools
-    (e.g., [`ruff`](https://github.com/astral-sh/ruff) for linting).
-- **Unified Config**: Supports streamlined local and CI/CD setup via
-    `pyproject.toml`.
+- **Free**: No extra cost for advanced features, but GitHub pricing can apply.
+- **Latest Tools**: Uses best-in-class tools
+    (such as [`ruff`](https://github.com/astral-sh/ruff) for linting).
+- **Unified Config**: One `pyproject.toml` configures both local and CI/CD
+    setup.
 
 ## How `opentemplate` stands out
 
-Compared to tools like [snyk](https://snyk.io/) `opentemplate` is:
+Compared to tools such as [snyk](https://snyk.io/), `opentemplate` is:
 
 - **DevSecOps-Inspired** – Security-aware but not solely focused on security.
 - **Python-Centric** – Designed specifically for Python projects.
-- **Truly Open-Source** – Unlike freemium or paid alternatives.
-- **GitHub-Integrated** – Built to work seamlessly with GitHub, rather than
-    being a standalone platform.
+- **Truly Open Source** – Unlike freemium or paid tools.
+- **GitHub-Integrated** – Built for GitHub, not as a standalone platform.
 
-For developers seeking a modern, security-focused, and GitHub-native
-Python template, `opentemplate` is a compelling choice.
+If you want a modern, security-focused, and GitHub-native Python template,
+`opentemplate` is a compelling choice.

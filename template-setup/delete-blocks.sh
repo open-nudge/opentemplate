@@ -11,7 +11,7 @@
 #
 #   # templatedelete-end
 #
-# Markers are matched as substrings, so any comment syntax works.
+# The script matches markers as substrings, so any comment syntax works.
 
 set -eu
 

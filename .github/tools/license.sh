@@ -5,9 +5,10 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-# Print SPDX identifier of the LICENSES/ file identical to /LICENSE
+# Print the SPDX identifier of the LICENSES/ file matching /LICENSE
 # Used by fix-legal (pyproject.toml) and as a consistency check (prek.toml)
-# /LICENSE must be a regular file, GitHub's license detection skips symlinks
+# /LICENSE must be a regular file because GitHub's license detection skips
+# symlinks
 if [[ -L LICENSE ]]; then
     echo "LICENSE must be a regular file, not a symlink" >&2
     exit 1

@@ -8,14 +8,14 @@
 Adjusted from:
 https://mkdocstrings.github.io/recipes/#bind-pages-to-sections-themselves
 
-Adjusted in order to:
+Adjusted to:
 
 - disregard files and packages starting with `_` as these are considered
   private
 
-__Please note:__
+__Note:__
 
-- This file might need to be edited to fit your needs.
+- You might need to edit this file to fit your needs.
 - This file might need refactoring.
 """
 

@@ -52,7 +52,7 @@ find "${directory}" -type f -name '*.yml' -print0 | while IFS= read -r -d '' fil
         print;
     }' "${file}" > "${file}.tmp"
 
-    # Compare original and modified file, only replace if different
+    # Replace the original file if the modified one differs
     if ! cmp -s "${file}" "${file}.tmp"; then
         mv "${file}.tmp" "${file}"
         printf 'Updated: %s\n' "${file}"

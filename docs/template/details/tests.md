@@ -14,48 +14,48 @@ This document outlines the testing process of `opentemplate`-based projects.
 - Uses [`pytest`](https://github.com/pytest-dev/pytest) for testing.
 - Collects doctests from source modules.
 - Runs `python` code blocks from markdown files in `docs`
-    and from docstrings via
+    and from docstrings with
     [`pytest-markdown-docs`](https://github.com/modal-labs/pytest-markdown-docs)
     (use `python notest` to skip a block).
-- __Network is disabled__ in tests via
+- __Blocks network access__ in tests with
     [`pytest-socket`](https://github.com/miketheman/pytest-socket);
     mark tests with `@pytest.mark.enable_socket` to allow it.
-- Fails tests running longer than `300` seconds via
+- Fails tests that run longer than `300` seconds with
     [`pytest-timeout`](https://github.com/pytest-dev/pytest-timeout).
-- Provides the `mocker` fixture via
+- Provides the `mocker` fixture through
     [`pytest-mock`](https://github.com/pytest-dev/pytest-mock).
-- Annotates failures inline in GitHub pull requests via
+- Annotates failures inline in GitHub pull requests with
     [`pytest-github-actions-annotate-failures`](https://github.com/pytest-dev/pytest-github-actions-annotate-failures).
 - Reports the `10` slowest tests and a summary of all non-passed outcomes.
 - Measures test coverage with [`coverage`](https://github.com/nedbat/coveragepy)
     (default threshold: `100%`).
 - __Local testing:__ Runs on the latest three Python versions,
-    following [SPEC 0](https://scientific-python.org/specs/spec-0000/).
-- __CI testing:__ Runs across multiple Python versions and
-    OSs (Linux, macOS, Windows) via GitHub Actions.
+    as [SPEC 0](https://scientific-python.org/specs/spec-0000/) recommends.
+- __CI testing:__ Runs on different Python versions and
+    operating systems (Linux, macOS, Windows) with GitHub Actions.
 - __Randomized test execution__ ensures independence.
 - Includes [`Hypothesis`](https://github.com/HypothesisWorks/hypothesis)
     for property-based testing.
 
 > [!NOTE]
-> `tox` is not used; instead, tests are run with different interpreters
-> locally and across CI runners.
+> `opentemplate` does not use `tox`; instead, it runs tests with different
+> interpreters locally and across CI runners.
 
-## Writing tests
+## Write tests
 
 - All tests are in the `tests` directory, named `test_.py`.
-- Tests should follow `pytest` style.
+- Tests must follow `pytest` style.
 - __Recommended:__ Use [`Hypothesis`](https://github.com/HypothesisWorks/hypothesis)
-    for property-based testing, as required
-    by [OSSF Scorecard](https://github.com/ossf/scorecard).
+    for property-based testing, which
+    [OpenSSF Scorecard](https://github.com/ossf/scorecard) requires.
 
 > [!TIP]
-> `opentemplate` does not enforce a specific testing style,
-> but methodologies like Test/Behavior Driven Development may be beneficial.
+> `opentemplate` does not enforce a testing style, but approaches such as
+> Test Driven Development or Behavior Driven Development can help.
 
 ## Checks and fixes
 
-Tests should be documented, formatted, and typed as they will be checked like
+Document, format, and type your tests: the same checks run on them as on
 regular source code.
 
 > [!TIP]
@@ -71,7 +71,7 @@ regular source code.
 - To change mutation testing, update the `[tool.mutmut]` section
     in `pyproject.toml`.
 - To change default `pytest` options (network, markdown tests, timeout
-    via `timeout` key), update the `[tool.pytest.ini_options]` section
+    with the `timeout` key), update the `[tool.pytest.ini_options]` section
     in `pyproject.toml`.
 - To change the test runner, update the `tests-coverage` script in
     the `pyproject.toml` file.

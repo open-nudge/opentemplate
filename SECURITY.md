@@ -7,18 +7,17 @@ SPDX-License-Identifier: Apache-2.0
 
 # Security
 
-Report any security vulnerabilities you find according to these
-guidelines.
+Follow these guidelines to report any security vulnerabilities you find.
 
 ## General
 
-- Please adhere to [Code of Conduct](./CODE_OF_CONDUCT.md) at all times.
+- Follow the [Code of Conduct](./CODE_OF_CONDUCT.md) at all times.
 
 ## Reporting a vulnerability
 
 - If you discover a vulnerability, report it directly to the code
-    maintainers, \_\_preferably using GitHub's
-    [Private Vulnerability Reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
+    maintainers, __preferably through GitHub's
+    [Private Vulnerability Reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)__.
 - If you cannot find a way to report it, or have received no
     response after repeated attempts,
     __[contact the creators directly](https://github.com/open-nudge).__
@@ -27,9 +26,9 @@ Thank you.
 
 ## Security measures
 
-This project strives to implement
+This project aims to meet the
 [Open Source Security Foundation](https://openssf.org/)
-(OSSF) [Best Practices](https://www.bestpractices.dev/en).
+(OSSF) [Best Practices Badge](https://www.bestpractices.dev/en) criteria.
 
 Some of the security measures undertaken in this project include:
 
@@ -43,8 +42,9 @@ Some of the security measures undertaken in this project include:
     scanned by [Trivy](https://github.com/aquasecurity/trivy)
     (Python vulnerabilities and licenses)
 - [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
-    (Sigstore-backed) of distributions, SBOMs and SARIF files, each verified
-    against its producing workflow before being attached to the
+    (Sigstore-backed) of distributions, SBOMs and Static Analysis Results
+    Interchange Format (SARIF) files. The release workflow checks each file
+    against the workflow that produced it before it attaches the file to the
     [release](https://github.com/open-nudge/opentemplate/releases)
 - Static analysis and vulnerability scanning in CI, before every release
     and weekly, with results uploaded to the GitHub Security tab:
@@ -54,9 +54,9 @@ Some of the security measures undertaken in this project include:
     - [uv audit](https://docs.astral.sh/uv/) (dependencies)
     - [GuardDog](https://github.com/DataDog/guarddog)
         (malicious runtime dependencies and actions)
-- Protected `main` branch (rulesets) with required status checks
-- GitHub Actions CI/CD pipelines with minimal permissions
+- Rulesets that protect the `main` branch with required status checks
+- GitHub Actions workflows with minimal permissions
     (write permissions only in dedicated upload and attestation jobs)
-- GitHub Actions CI/CD pipelines hardened via [Harden Runner](https://github.com/step-security/harden-runner)
+- GitHub Actions workflows hardened with [Harden Runner](https://github.com/step-security/harden-runner)
 - [Prek hooks](https://prek.j178.dev/) for local code quality
     and security verification

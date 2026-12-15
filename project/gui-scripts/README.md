@@ -7,4 +7,4 @@ SPDX-License-Identifier: Apache-2.0
 
 # GUI scripts
 
-Directory reserved for GUI script target files.
+Directory reserved for target files of GUI scripts.

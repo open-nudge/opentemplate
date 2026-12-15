@@ -8,37 +8,39 @@ SPDX-License-Identifier: Apache-2.0
 # Other languages
 
 > [!IMPORTANT]
-> Although these checks are about other languages, the tooling
-> is largely Python-based, and the configuration is in the `pyproject.toml`
+> These checks cover other languages, but most tools are Python-based, and
+> `pyproject.toml` holds the configuration.
 
-Except Python a few other "complementary" languages (mostly markup)
-are verified by both `prek` and CI pipelines, namely:
+Besides Python, both `prek` and CI check these markup and configuration
+languages:
 
-- Generic text checks - [`codespell`](https://github.com/codespell-project/codespell)
-    verifies spelling and compliance with [`editorconfig`](https://editorconfig.org/)
-    is checked by
-    [`editorconfig-checker`](https://github.com/editorconfig-checker/editorconfig-checker).
-    Additionally `opentemplate` looks for merge conflict strings and whether
-    scripts with `shebang` (`#`) is executable
-- `yaml` - responsible for GitHub Actions workflows, `mkdocs.yml`,
-    `prek.toml`, performed by
-    [adrienverge/yamllint](https://github.com/adrienverge/yamllint)
-- `pyproject.toml` - responsible for Python project configuration,
-    validated by [abravalheri/validate-pyproject](https://github.com/abravalheri/validate-pyproject)
-- `json` - checks JSON configuration files, performed by
-    [`prek` built-in hooks](https://prek.j178.dev/built-in-hooks/)
-- `toml` - basic syntax correctness checks
-- `ini` responsible for `.editorconfig` and `.vale.ini`,
-    performed by [danieljrmay/pyinilint](https://gitlab.com/danieljrmay/pyinilint)
-- `markdown` - any `markdown` files, see [prose](prose.md) for more information)
-- `CITATION.cff` - checked by
-    [citation-file-format/cffconvert](https://github.com/citation-file-format/cffconvert)
+- Generic text checks -
+    [`codespell`](https://github.com/codespell-project/codespell) checks
+    spelling, and
+    [`editorconfig-checker`](https://github.com/editorconfig-checker/editorconfig-checker)
+    checks compliance with [`editorconfig`](https://editorconfig.org/).
+    `opentemplate` also looks for merge conflict strings and checks that
+    executable scripts start with a shebang (`#!`)
+- `yaml` - [`adrienverge/yamllint`](https://github.com/adrienverge/yamllint)
+    checks GitHub Actions workflows, `mkdocs.yml`, and `prek.toml`
+- `pyproject.toml` -
+    [`abravalheri/validate-pyproject`](https://github.com/abravalheri/validate-pyproject)
+    checks the Python project configuration
+- `json` - [`prek` built-in hooks](https://prek.j178.dev/built-in-hooks/)
+    check JSON configuration files
+- `toml` - basic syntax checks
+- `ini` - [`danieljrmay/pyinilint`](https://gitlab.com/danieljrmay/pyinilint)
+    checks `.editorconfig` and `.vale.ini`
+- `markdown` - all `markdown` files (see [prose](prose.md) for details)
+- `CITATION.cff` -
+    [`citation-file-format/cffconvert`](https://github.com/citation-file-format/cffconvert)
+    checks the citation file
 
-As with other commands, they have `check-<language>` and
-(if available) `fix-<language>` variants and follow standard
-procedure as outlined in the [configuration section](../configuration/index.md).
+As with other commands, each language has a `check-<language>` and (if
+available) a `fix-<language>` variant, and follows the standard procedure in
+the [configuration section](../configuration/index.md).
 
-## Code Sources
+## Code sources
 
 - `pyproject.toml`
 - `prek.toml`
