@@ -11,6 +11,8 @@ on:
     branches:
       - "main"
     paths:
+      - "README.md"
+      - "docs/**"
       - "src/**"
       - "tests/**"
       - "pyproject.toml"
