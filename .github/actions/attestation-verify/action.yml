@@ -47,6 +47,7 @@ runs:
     - name: "Get files"
       id: "files"
       shell: "bash"
+      working-directory: "${{ inputs.directory }}"
       env:
         # fromJSON fails the step on invalid input before the shell runs
         SIGNERS: "${{ toJSON(fromJSON(inputs.signers)) }}"
@@ -54,7 +55,9 @@ runs:
       # yamllint disable rule:indentation
       # Every file or glob on its own line (as expected by digests action)
       run: |
+        mkdir -p "${RUNNER_TEMP}/attestations"
         {
+          echo "directory=${PWD}"
           echo "paths<<EOF"
           jq --raw-output '.[][] | select(. != "")' <<< "${SIGNERS}"
           echo "EOF"
@@ -68,10 +71,29 @@ runs:
       with:
         directory: "${{ inputs.directory }}"
         paths: "${{ steps.files.outputs.paths }}"
+    # Without attestations (e.g. pull requests) only the files and their
+    # digests are resolved (unmatched globs fail the digests step)
+    - name: "Download attestations"
+      if: >
+        inputs.verify == 'true'
+      shell: "bash"
+      # gh writes sha256:<digest>.jsonl to the current directory, files with
+      # the same content share it
+      working-directory: "${{ runner.temp }}/attestations"
+      env:
+        GH_TOKEN: "${{ inputs.token }}"
+        DIGESTS: "${{ steps.digests.outputs.digests }}"
+        DIRECTORY: "${{ steps.files.outputs.directory }}"
+      # Newest attestations come first, gh overwrites them with the next page
+      # if the limit exceeds one page (100)
+      run: >
+        sort --unique --key=1,1 <<< "${DIGESTS}"
+        | parallel --jobs 400% --colsep ' +'
+        gh attestation download "${DIRECTORY}/{2}"
+        --repo "${GITHUB_REPOSITORY}"
+        --limit 100
     - name: "Verify attestations"
       id: "verify"
-      # Without attestations (e.g. pull requests) only the files and their
-      # digests are resolved (unmatched globs fail the digests step)
       if: >
         inputs.verify == 'true'
       shell: "bash"
@@ -81,43 +103,47 @@ runs:
         DIGESTS: "${{ steps.digests.outputs.digests }}"
         SIGNERS: "${{ inputs.signers }}"
         BUNDLES: "${{ inputs.bundles }}"
+        ATTESTATIONS: "${{ runner.temp }}/attestations"
         TEMPLATE_REPOSITORY: "${{ job.workflow_repository }}"
         TEMPLATE_SHA: "${{ job.workflow_sha }}"
       # enq: complex script, indentation rules would make it unreadable
       # yamllint disable rule:indentation rule:line-length
-      # Bundle is named sha256:<digest>.jsonl (sha256-<digest>.jsonl on
-      # Windows), hence downloaded alone into its own directory
       run: |
+        verify() {
+          set -eo pipefail
+          signer="$1"
+          file="$2"
+          digest="$(awk -v name="${file}" '$2 == name { print $1; exit }' <<< "${DIGESTS}")"
+          bundle="${ATTESTATIONS}/sha256:${digest}.jsonl"
+          gh attestation verify "${file}" \
+            --bundle "${bundle}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --signer-workflow "${TEMPLATE_REPOSITORY}/.github/workflows/${signer}.yml" \
+            --signer-digest "${TEMPLATE_SHA}" \
+            --source-digest "${GITHUB_SHA}" \
+            --source-ref "${GITHUB_REF}" \
+            --deny-self-hosted-runners \
+            --format json \
+            | jq --exit-status --raw-output --arg name "${file}" --arg digest "${digest}" \
+              '.[] | select(any(.verificationResult.statement.subject[]; .name == $name and .digest.sha256 == $digest))
+              | .attestation.bundle.dsseEnvelope.payload' \
+            | while read -r payload; do
+              statement="$(base64 --decode <<< "${payload}" | sha256sum)"
+              echo "${statement%% *}  ${file}"
+            done
+          if [[ "${BUNDLES}" == "true" ]]; then
+            cp -- "${bundle}" "${file}.sigstore.jsonl"
+          fi
+        }
+        # Every parallel job is a new shell, which sees only exported functions
+        export -f verify
         echo "statements<<EOF" >> "${GITHUB_OUTPUT}"
         shopt -s dotglob
         while read -r signer pattern; do
+          # /dev/null, as jobs could read (and skip) the remaining patterns
           # enq: glob expansion of the pattern is intentional
           # shellcheck disable=SC2086
-          for file in ${pattern}; do
-            digest="$(awk -v name="${file}" '$2 == name { print $1; exit }' <<< "${DIGESTS}")"
-            download="$(mktemp -d)"
-            (cd "${download}" && gh attestation download "${OLDPWD}/${file}" --repo "${GITHUB_REPOSITORY}" --limit 1000)
-            bundle=("${download}"/*.jsonl)
-            gh attestation verify "${file}" \
-              --bundle "${bundle[0]}" \
-              --repo "${GITHUB_REPOSITORY}" \
-              --signer-workflow "${TEMPLATE_REPOSITORY}/.github/workflows/${signer}.yml" \
-              --signer-digest "${TEMPLATE_SHA}" \
-              --source-digest "${GITHUB_SHA}" \
-              --source-ref "${GITHUB_REF}" \
-              --deny-self-hosted-runners \
-              --format json \
-              | jq --exit-status --raw-output --arg name "${file}" --arg digest "${digest}" \
-                '.[] | select(any(.verificationResult.statement.subject[]; .name == $name and .digest.sha256 == $digest))
-                | .attestation.bundle.dsseEnvelope.payload' \
-              | while read -r payload; do
-                statement="$(base64 --decode <<< "${payload}" | sha256sum)"
-                echo "${statement%% *}  ${file}"
-              done >> "${GITHUB_OUTPUT}"
-            if [[ "${BUNDLES}" == "true" ]]; then
-              cp -- "${bundle[0]}" "${file}.sigstore.jsonl"
-            fi
-          done
+          parallel --jobs 400% --keep-order verify "${signer}" ::: ${pattern} < /dev/null >> "${GITHUB_OUTPUT}"
         done < <(jq --raw-output 'to_entries[] | .key as $signer | .value[] | select(. != "") | "\($signer) \(.)"' <<< "${SIGNERS}")
         echo "EOF" >> "${GITHUB_OUTPUT}"
       # yamllint enable rule:indentation rule:line-length
