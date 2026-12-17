@@ -89,6 +89,10 @@ Managed automatically based on commit messages:
 > Check out [comver](https://github.com/open-nudge/comver)
 > for details about Python version calculations.
 
+> [!NOTE]
+> Commits that do not change `src/` or `pyproject.toml` keep the Python
+> version. If PyPI already has that version, the release skips the upload.
+
 ## Artifacts
 
 Releases include only attested artifacts:
