@@ -184,13 +184,14 @@ jobs:
         uses: "$/.github/actions/pypi-provenance"
         with:
           bundle: "${{ needs.release.outputs.sdist-provenance }}"
-      # PyPI accepts identical re-uploads (re-runs) and rejects changed files
+      # PyPI already has this version if no commit changed the package
       - name: "Upload python package"
         if: >
           ! github.event.repository.private
         uses: "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086" # v1.14.3
         with:
           print-hash: true
+          skip-existing: true
 
   release-publish:
     name: "Release Publish"
