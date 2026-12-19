@@ -93,6 +93,12 @@ Managed automatically based on commit messages:
 > Commits that do not change `src/` or `pyproject.toml` keep the Python
 > version. If PyPI already has that version, the release skips the upload.
 
+> [!WARNING]
+> PyPI never accepts a file name twice, even after its deletion
+> (also by a since deleted project of the same name, owned by anyone).
+> If the upload fails with `This filename was previously used`,
+> push a `fix` commit that changes `src/` or `pyproject.toml`, then tag it.
+
 ## Artifacts
 
 Releases include only attested artifacts:
