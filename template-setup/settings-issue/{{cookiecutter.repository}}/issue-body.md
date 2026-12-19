@@ -109,6 +109,10 @@ GitHub Actions will now deploy to PyPI on new releases (pushed signed tags).
 
 {% endif %}
 
+# Malware alerts
+
+[Enable Dependabot malware alerts manually](https://github.com/{{cookiecutter.repository_owner}}/{{cookiecutter.repository}}/settings/security_analysis) (__Dependabot → Malware alerts__), the GitHub API cannot enable them. Dependabot then alerts when a dependency matches a malicious package advisory.
+
 # Organization setup
 
 > [!TIP]

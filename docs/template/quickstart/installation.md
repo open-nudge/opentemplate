@@ -63,6 +63,8 @@ The setup workflow also opens two issues:
     __Pages: read and write__.
 - Prefer a repository secret. An organization-level secret exposes the token to
     more repositories; if you use one, restrict it to the target repository.
+- For private repositories __with__ GitHub Secret Protection, enable it in
+    __Settings → Advanced Security__ before hardening.
 - Run the hardening workflow manually with its workflow dispatch trigger.
 - Set up [trusted PyPI publishing](https://docs.pypi.org/trusted-publishers/).
 - For private repositories __without__ GitHub Enterprise Cloud,
@@ -99,7 +101,7 @@ apply individual settings locally; `harden.yml` also calls them.
 | `pages.sh`                           | Enable Pages through Actions           |
 | `pages-tags.sh`                      | Allow Pages deployments from tags      |
 | `settings.sh`                        | Configure repository settings          |
-| `security.sh`                        | Enable security features               |
+| `security.sh`                        | Enable secret scanning features        |
 | `codeql.sh`                          | Disable CodeQL default setup           |
 | `discussions.sh`                     | Enable discussions                     |
 | `immutable-releases.sh`              | Enable immutable releases              |
