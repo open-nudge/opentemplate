@@ -185,7 +185,7 @@ rev = "2bba271688c1abb1503097a064e6c3bc1d1b6a9b"  # frozen: lychee-v0.24.2
 
 [[repos]]
 repo = "https://github.com/errata-ai/vale"
-rev = "fa4ab1466d130de17ea258e01595705a55e7de86" # frozen: v3.30.0
+rev = "96031a585bdf31c77f8bd763c7932ebe04c6be77" # frozen: v3.31.0
 
   [[repos.hooks]]
   id = "vale"

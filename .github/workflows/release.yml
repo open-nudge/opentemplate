@@ -156,6 +156,7 @@ jobs:
             pypi.python.org:443
             rekor.sigstore.dev:443
             results-receiver.actions.githubusercontent.com:443
+            timestamp.sigstore.dev:443
             tuf-repo-cdn.sigstore.dev:443
             tuf-repo.github.com:443
             upload.pypi.org:443
