@@ -119,13 +119,13 @@ runs:
     - name: "Add the latest Python .gitignore"
       shell: "bash"
       run: >
-        curl
+        curl --silent --show-error --fail --retry 3
         https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore
         >> .gitignore
     - name: "Add the latest Agents .gitignore"
       shell: "bash"
       run: >
-        curl
+        curl --silent --show-error --fail --retry 3
         https://raw.githubusercontent.com/github/gitignore/main/Global/Agents.gitignore
         >> .gitignore
     - name: "Add Agents specific .gitignore entries"
