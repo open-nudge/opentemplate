@@ -316,7 +316,10 @@ cache-keys = [
 [tool.uv.audit]
 ignore = []
 # Advisories without a fix, reported again once a fix is released
-ignore-until-fixed = []
+ignore-until-fixed = [
+  # pillow: crash in ImageMath, unused by the docs (mkdocs-social)
+  "GHSA-rr9w-vmjp-9cg9",
+]
 
 [tool.ruff]
 line-length = 110
