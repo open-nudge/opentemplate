@@ -502,6 +502,7 @@ skip_empty = true
 verbose = 1
 style = "google"
 fail-under = 100
+ignore-overloaded-functions = true
 exclude = [
   "build",
   "tests",
