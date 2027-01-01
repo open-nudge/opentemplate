@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2026, 2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -158,7 +158,7 @@ rev = "18598907d4315be915a0c446fdd8aa9b47ba2c22" # frozen: v0.1.0-alpha.33
 
 [[repos]]
 repo = "https://github.com/trufflesecurity/trufflehog"
-rev = "d232362a64a09a9e7d58267b8f5acef00ae90e23" # frozen: v3.100.0
+rev = "3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47" # frozen: v3.101.0
 
   [[repos.hooks]]
   id = "trufflehog"
@@ -185,7 +185,7 @@ rev = "2bba271688c1abb1503097a064e6c3bc1d1b6a9b"  # frozen: lychee-v0.24.2
 
 [[repos]]
 repo = "https://github.com/errata-ai/vale"
-rev = "25540b75b3156918ac8b83da064c1db8ce318141" # frozen: v3.32.0
+rev = "8839e68b2783265791c9387c7e9953eb9226ae98" # frozen: v3.33.1
 
   [[repos.hooks]]
   id = "vale"
