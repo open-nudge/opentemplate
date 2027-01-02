@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2026, 2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -46,8 +46,14 @@ license:
     - "LGPL-3.0-or-later"
   # enq: the only way to set an empty list in YAML
   forbidden: [] # yamllint disable-line rule:brackets
-  # enq: the only way to set an empty list in YAML
-  restricted: [] # yamllint disable-line rule:brackets
+  # Not allowed (HIGH severity, fails the check), listed only to evaluate
+  # expressions: Trivy reports "<allowed> OR <unlisted>" as unknown, while
+  # "<allowed> OR <restricted>" passes, as the allowed license can be chosen
+  restricted:
+    - "GPL-2.0-only"
+    - "GPL-2.0-or-later"
+    - "GPL-3.0-only"
+    - "GPL-3.0-or-later"
   # enq: the only way to set an empty list in YAML
   reciprocal: [] # yamllint disable-line rule:brackets
   # enq: the only way to set an empty list in YAML

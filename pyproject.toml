@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025-2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -317,6 +317,8 @@ cache-keys = [
 ignore = []
 # Advisories without a fix, reported again once a fix is released
 ignore-until-fixed = [
+  # bleach: slow linkify(parse_email=True), unused by nbconvert (mkdocs-jupyter)
+  "GHSA-g75f-g53v-794x",
   # pillow: crash in ImageMath, unused by the docs (mkdocs-social)
   "GHSA-rr9w-vmjp-9cg9",
 ]
